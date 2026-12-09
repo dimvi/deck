@@ -18,6 +18,16 @@ scripts/setup-signing.sh   # 로그인 키체인에 자체 서명 인증서 "Dec
 
 Xcode 없이 Command Line Tools의 `swiftc`로 빌드합니다. 지금 설치된 Command Line Tools는 SwiftPM 매니페스트 라이브러리와 인터페이스 버전이 맞지 않아 `swift build`가 실패합니다. 그래서 `Package.swift` 대신 빌드 스크립트를 씁니다.
 
+## 릴리즈
+
+```sh
+scripts/release.sh   # 결과: .build/release/Deck-<버전>-macos-arm64.zip과 .sha256
+```
+
+버전은 `Resources/Info.plist`의 `CFBundleShortVersionString`에서 읽습니다. 스크립트가 zip을 올리는 `gh release create` 명령을 출력합니다. 릴리즈는 Apple Developer ID가 아닌 로컬 "Deck Local" 인증서로 서명하므로 공증되지 않습니다. 사용자가 여는 방법은 README에 있습니다. 매번 같은 인증서로 서명해야 업데이트해도 macOS 권한이 유지됩니다.
+
+앱 안에 Claude 스킬(`Contents/Resources/skill/deck`)이 들어 있고, `scripts/install.sh`를 돌리지 않은 사용자는 **Deck → 명령줄 도구 설치…**로 CLI와 스킬을 연결합니다.
+
 ## 구조
 
 ```

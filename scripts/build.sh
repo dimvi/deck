@@ -33,6 +33,7 @@ cp Resources/Fonts/* "$APP/Contents/Resources/Fonts/"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
+mkdir -p "$APP/Contents/Resources/skill" && cp -R skill/deck "$APP/Contents/Resources/skill/"
 # Signing with a stable certificate keeps macOS permissions (Downloads folder etc.) across rebuilds.
 # Without it the app is signed ad hoc and macOS asks again after every build. Create the certificate with scripts/setup-signing.sh.
 if security find-identity -p codesigning 2>/dev/null | grep -q '"Deck Local"'; then

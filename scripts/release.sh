@@ -1,0 +1,24 @@
+#!/bin/bash
+# Builds deck.app and packs it as a release zip: .build/release/Deck-<version>-macos-arm64.zip
+# The app is signed with the local "Deck Local" certificate, not an Apple Developer ID,
+# so downloads are not notarized (see "Install" in README.md).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)
+OUT=.build/release
+ZIP="$OUT/Deck-$VERSION-macos-arm64.zip"
+
+scripts/build.sh
+codesign --verify --deep --strict .build/deck/deck.app
+
+mkdir -p "$OUT"
+rm -f "$ZIP"
+# ditto keeps the bundle's symlinks, permissions and signature intact
+ditto -c -k --keepParent .build/deck/deck.app "$ZIP"
+shasum -a 256 "$ZIP" | tee "$ZIP.sha256"
+
+echo
+echo "Release file: $ZIP"
+echo "Publish with:"
+echo "  gh release create v$VERSION \"$ZIP\" \"$ZIP.sha256\" --title \"Deck $VERSION\" --notes-file <notes.md>"

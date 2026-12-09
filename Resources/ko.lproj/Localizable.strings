@@ -1,5 +1,6 @@
 /* Korean translations. Keys are the English text used with L() in Sources/. */
 "%1$@ wants to open the %2$@ app." = "%1$@에서 %2$@ 앱을 실행하려고 합니다.";
+"%@ already exists and is not a link, so it was left alone." = "%@에 링크가 아닌 파일이 이미 있어 그대로 두었습니다.";
 "%@ couldn’t be opened. Check your Wi-Fi or network cable, then try again." = "%@을(를) 열지 못했습니다. Wi-Fi나 네트워크 케이블 연결을 확인한 뒤 다시 시도하세요.";
 "%@ didn’t respond in time. The site may be busy or your network may be slow." = "%@이(가) 제때 응답하지 않았습니다. 사이트가 바쁘거나 네트워크가 느릴 수 있습니다.";
 "%@ is asking for a username and password." = "%@에서 아이디와 비밀번호를 요구합니다.";
@@ -45,7 +46,9 @@
 "Can’t connect" = "연결할 수 없습니다";
 "Can’t find this site" = "사이트를 찾을 수 없습니다";
 "Changes you made may not be saved." = "작성 중인 내용이 저장되지 않았을 수 있습니다.";
+"Claude Code was not found (~/.claude), so the skill was not installed." = "Claude Code(~/.claude)가 없어 스킬은 설치하지 않았습니다.";
 "Claude is in control" = "Claude가 조작 중";
+"Claude skill: %@" = "Claude 스킬: %@";
 "Clear" = "지우기";
 "Cleared cookies and site data" = "쿠키와 사이트 데이터를 지웠습니다";
 "Click · %@" = "클릭 · %@";
@@ -58,6 +61,8 @@
 "Close Tabs Below" = "아래 탭 모두 닫기";
 "Close Window" = "창 닫기";
 "Codex is in control" = "Codex가 조작 중";
+"Command line tool installed" = "명령줄 도구를 설치했습니다";
+"Command: %@" = "명령: %@";
 "Continue" = "계속";
 "Cookies and site data" = "쿠키와 사이트 데이터";
 "Copy Link" = "링크 복사";
@@ -78,8 +83,8 @@
 "Edit" = "편집";
 "Empty storage" = "빈 저장소";
 "Failed · %@" = "실패 · %@";
-"File" = "파일";
 "file" = "파일";
+"File" = "파일";
 "Find in Page" = "페이지에서 찾기";
 "Find" = "찾기";
 "Forward (⌘])" = "앞으로 (⌘])";
@@ -100,6 +105,7 @@
 "If you reload, any unsaved work on this page will be lost." = "다시 불러오면 이 페이지에서 저장하지 않은 작업이 사라집니다.";
 "In use" = "사용 중";
 "Incorrect username or password. Please try again." = "아이디나 비밀번호가 맞지 않습니다. 다시 입력하세요.";
+"Install Command Line Tool…" = "명령줄 도구 설치…";
 "Keep Awake is on (click to turn off)" = "동면하지 않음 (눌러서 해제)";
 "Keep Awake" = "동면하지 않기";
 "Keep This Tab Awake" = "이 탭은 동면하지 않기";
@@ -108,9 +114,10 @@
 "Leave" = "나가기";
 "Link copied" = "링크를 복사했습니다";
 "Location" = "위치";
+"Make sure ~/.local/bin is on your PATH, then run: deck help" = "~/.local/bin이 PATH에 들어 있는지 확인한 뒤 deck help를 실행하세요.";
 "Manage Passwords" = "비밀번호 관리";
-"Microphone in Use" = "마이크 사용 중";
 "Microphone in use" = "마이크 사용 중";
+"Microphone in Use" = "마이크 사용 중";
 "Microphone" = "마이크";
 "Minimize" = "최소화";
 "Multiple file downloads" = "여러 파일 다운로드";
@@ -128,6 +135,7 @@
 "No username" = "아이디 없음";
 "None" = "없음";
 "Not secure" = "안전하지 않은 연결";
+"Nothing was installed" = "설치하지 않았습니다";
 "Notification Permission Request" = "알림 권한 요청";
 "Notifications" = "알림";
 "Off" = "끔";

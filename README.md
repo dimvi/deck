@@ -9,6 +9,7 @@
 <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
 <img src="https://img.shields.io/badge/Swift-WebKit-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift + WebKit" />
 <img src="https://img.shields.io/badge/app-12%20MB-FFD000?style=flat-square" alt="12 MB app" />
+<a href="https://github.com/dimvi/deck/releases/latest"><img src="https://img.shields.io/github/v/release/dimvi/deck?style=flat-square&label=download&color=111111" alt="Download" /></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
 
 **English** · [한국어](README.ko.md)
@@ -28,9 +29,25 @@ Agent browsing usually means a trade-off. A headless browser is signed out of ev
 - **You see every action, and can stop it.** The tab, the page border and the target element light up in yellow. **Stop** in the sidebar blocks all actions; reading keeps working.
 - **Headless tabs for testing.** Agents can open off-screen tabs, with an empty cookie jar or with your logins, to check their own work without touching your screen.
 
-## Quick start
+## Install
 
-Requires macOS 14+ on Apple Silicon, the Xcode Command Line Tools (`xcode-select --install`) and Node.js.
+Requires macOS 14+ on Apple Silicon.
+
+1. Download `Deck-<version>-macos-arm64.zip` from [Releases](https://github.com/dimvi/deck/releases/latest) and unzip it.
+2. Move `deck.app` to your Applications folder and open it. The first time, macOS blocks it (see below).
+3. In Deck, choose **Deck → Install Command Line Tool…**. This links the `deck` command into `~/.local/bin` (make sure it is on your `PATH`) and, if you use Claude Code, installs the Deck skill.
+4. Optional: **Deck → Set as Default Browser**.
+
+> [!NOTE]
+> **Why macOS warns you.** Deck releases are not yet signed with an Apple Developer ID or notarized by Apple, so the first launch shows *"Apple could not verify 'deck' is free of malware"*. To open it anyway, do one of these once:
+> - Try to open Deck, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+> - Or run `xattr -dr com.apple.quarantine /Applications/deck.app` in Terminal.
+>
+> Every line of the app is in this repository, and you can build it yourself instead. Signed, notarized releases are planned.
+
+### Build from source
+
+Requires the Xcode Command Line Tools (`xcode-select --install`) and Node.js.
 
 ```sh
 git clone https://github.com/dimvi/deck.git && cd deck
@@ -38,7 +55,7 @@ scripts/setup-signing.sh            # once: local code-signing certificate
 scripts/build.sh && scripts/install.sh
 ```
 
-This installs `~/Applications/deck.app`, the `deck` CLI in `~/.local/bin` (make sure it is on your `PATH`), and a skill for Claude Code. To make Deck your default browser, choose **Deck → Set as Default Browser**.
+`scripts/install.sh` puts the app in `~/Applications` and links the `deck` command and the Claude skill for you.
 
 ## Ask your agent
 
@@ -54,6 +71,17 @@ With the skill installed, Claude Code reaches for Deck on its own. Other agents 
 
 Agents confirm before anything hard to undo, such as posting, paying, deleting or sending. Full command reference: `deck help`.
 
+## Safety
+
+> [!WARNING]
+> **An agent in Deck acts as you.** It uses your real logins, so it can read your email, post, buy or delete anything you could.
+> - Web pages can contain text written to manipulate AI agents (prompt injection). Watch the yellow markers and press **Stop** if something looks wrong. Don't leave an agent unattended on sites where a mistake is costly.
+> - Any program running as your macOS user can control Deck through its socket while Deck is running. Install it only on a Mac you trust.
+> - Some sites forbid automated access. You are responsible for what your agent does with your accounts.
+> - Deck is early software, provided as is, without warranty.
+>
+> Details and how to report a vulnerability: [SECURITY.md](SECURITY.md).
+
 ## How it works
 
 - The app listens on a local Unix socket (mode 600). The CLI sends one JSON line per command and prints the reply.
@@ -68,7 +96,7 @@ Agents confirm before anything hard to undo, such as posting, paying, deleting o
 
 ## Status
 
-Deck is early (0.1). There are no signed releases yet, so you build it from source. Known limitations are listed in the [user guide](docs/guide.md#limitations). Issues and pull requests are welcome.
+Deck is early (0.1). Releases are not yet signed with an Apple Developer ID (see [Install](#install)). Known limitations are listed in the [user guide](docs/guide.md#limitations). Issues and pull requests are welcome.
 
 ## License
 

@@ -30,6 +30,7 @@ enum MainMenu {
             NSMenuItem(title: L("About Deck"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: ""),
             .separator(),
             Item(L("Set as Default Browser")) { setDefaultBrowser() },
+            Item(L("Install Command Line Tool…")) { installCommandLineTool() },
             .separator(),
             NSMenuItem(title: L("Hide Deck"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h"),
             NSMenuItem(title: L("Quit Deck"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"),
@@ -106,5 +107,42 @@ enum MainMenu {
         for scheme in ["http", "https"] {
             NSWorkspace.shared.setDefaultApplication(at: appURL, toOpenURLsWithScheme: scheme) { _ in }
         }
+    }
+
+    /// Links ~/.local/bin/deck to the CLI inside this app and, if Claude Code is installed, links the skill
+    /// bundled in the app to ~/.claude/skills/deck. For people who installed a release instead of running scripts/install.sh.
+    /// Existing symlinks are replaced; real files or folders are left alone and reported.
+    static func installCommandLineTool() {
+        let fm = FileManager.default
+        let home = fm.homeDirectoryForCurrentUser
+        var done: [String] = []
+        var skipped: [String] = []
+
+        func link(_ dest: URL, to target: URL) -> Bool {
+            let isLink = (try? fm.destinationOfSymbolicLink(atPath: dest.path)) != nil
+            if fm.fileExists(atPath: dest.path) && !isLink { return false }
+            if isLink { try? fm.removeItem(at: dest) }
+            try? fm.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
+            return (try? fm.createSymbolicLink(at: dest, withDestinationURL: target)) != nil
+        }
+
+        let cli = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/deck-cli")
+        let cliDest = home.appendingPathComponent(".local/bin/deck")
+        if link(cliDest, to: cli) { done.append(L("Command: %@", "~/.local/bin/deck")) }
+        else { skipped.append(L("%@ already exists and is not a link, so it was left alone.", "~/.local/bin/deck")) }
+
+        if let skill = Bundle.main.resourceURL?.appendingPathComponent("skill/deck"), fm.fileExists(atPath: skill.path) {
+            if fm.fileExists(atPath: home.appendingPathComponent(".claude").path) {
+                if link(home.appendingPathComponent(".claude/skills/deck"), to: skill) { done.append(L("Claude skill: %@", "~/.claude/skills/deck")) }
+                else { skipped.append(L("%@ already exists and is not a link, so it was left alone.", "~/.claude/skills/deck")) }
+            } else {
+                skipped.append(L("Claude Code was not found (~/.claude), so the skill was not installed."))
+            }
+        }
+
+        let alert = NSAlert()
+        alert.messageText = done.isEmpty ? L("Nothing was installed") : L("Command line tool installed")
+        alert.informativeText = (done + skipped).joined(separator: "\n") + "\n\n" + L("Make sure ~/.local/bin is on your PATH, then run: deck help")
+        alert.runModal()
     }
 }
