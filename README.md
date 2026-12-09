@@ -1,98 +1,75 @@
+<div align="center">
+
+<img src="assets/icon.png" width="96" height="96" alt="Deck" />
+
 # Deck
+
+**A lightweight AI browser for macOS.<br>Your coding agent works in your real tabs, already signed in.**
+
+<img src="https://img.shields.io/badge/macOS-14%2B-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
+<img src="https://img.shields.io/badge/Swift-WebKit-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift + WebKit" />
+<img src="https://img.shields.io/badge/app-12%20MB-FFD000?style=flat-square" alt="12 MB app" />
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
 
 **English** · [한국어](README.ko.md)
 
-A lightweight AI browser for macOS. You browse with a normal tab UI; Claude Code, Codex and other coding agents drive the **same tabs and the same logins** through the `deck` CLI.
+</div>
 
-- **Lightweight.** Native Swift on the system WebKit, no bundled Chromium. The app is 12 MB (a 3.6 MB binary plus fonts). Background tabs hibernate: their web process exits and stops using memory, and at most 6 tabs stay awake.
-- **Built for agents.** No browser extension, no remote-debugging port, no separate automation profile. An agent runs `deck read`, `deck click`, `deck type` against the tab you are looking at, already signed in.
-- **You stay in control.** While an agent acts, the tab, the page border and the target element are highlighted in yellow. The **Stop** button in the sidebar blocks every action command; reads keep working.
-- **Headless tabs for testing.** Agents can open off-screen tabs with an empty cookie jar (or your logins, opt-in) to check their own work without touching your screen.
+<p align="center"><img src="assets/screenshot.png" width="820" alt="Deck with Claude clicking a link: the page has a yellow border, the target link has a yellow ring labelled 'Click · @e15', and the sidebar shows 'Claude is in control' with a Stop button" /></p>
 
-> Requires macOS 14 or later. The app UI is available in English and Korean (it follows your macOS language); `deck` CLI output is English.
+Deck is a small, native macOS browser you can use every day. Claude Code, Codex, or any agent that can run a shell command drives it through the `deck` CLI: it reads the tab you are looking at, clicks and types with your logins, and every action shows up on screen in yellow.
 
-## Install
+Agent browsing usually means a trade-off. A headless browser is signed out of everything. An extension takes over your Chrome while it works. A Chromium-based AI browser is heavy and comes with its own built-in agent. Deck is just the browser: light, with your sessions, and open to whichever agent you already use.
+
+## Why Deck
+
+- **Light.** Native Swift on the system WebKit, no bundled Chromium. The app is 12 MB. Background tabs sleep and free their memory; at most 6 tabs stay awake.
+- **Your agent, your logins.** No extension, no remote-debugging port, no separate automation profile. The agent works in the same tabs you do.
+- **You see every action, and can stop it.** The tab, the page border and the target element light up in yellow. **Stop** in the sidebar blocks all actions; reading keeps working.
+- **Headless tabs for testing.** Agents can open off-screen tabs, with an empty cookie jar or with your logins, to check their own work without touching your screen.
+
+## Quick start
+
+Requires macOS 14+ on Apple Silicon, the Xcode Command Line Tools (`xcode-select --install`) and Node.js.
 
 ```sh
-scripts/setup-signing.sh   # once: creates a self-signed "Deck Local" code-signing certificate
-scripts/install.sh
+git clone https://github.com/dimvi/deck.git && cd deck
+scripts/setup-signing.sh            # once: local code-signing certificate
+scripts/build.sh && scripts/install.sh
 ```
 
-| What | Where |
+This installs `~/Applications/deck.app`, the `deck` CLI in `~/.local/bin` (make sure it is on your `PATH`), and a skill for Claude Code. To make Deck your default browser, choose **Deck → Set as Default Browser**.
+
+## Ask your agent
+
+With the skill installed, Claude Code reaches for Deck on its own. Other agents only need one line in `AGENTS.md`: *"Use the `deck` CLI to read and drive my browser. Run `deck help` first."*
+
+| You say | The agent runs |
 |---|---|
-| App | `~/Applications/deck.app` |
-| CLI | `~/.local/bin/deck` (a link to `deck-cli` inside the app) |
-| Claude skill | `~/.claude/skills/deck` (a link to `skill/deck` in this repo) |
+| "Summarize the page I have open" | `deck tabs` → `deck read current` |
+| "Find my Jira tab and tell me what's blocked" | `deck find jira` → `deck read 5` |
+| "Fill in this form from my notes" | `deck read 3` → `deck type 3 @e7 "…"` (asks before submitting) |
+| "Open localhost:3000 and check the signup page" | `deck open localhost:3000 --headless` → `deck shot 9` |
+| "Download last month's invoice" | `deck click 4 @e21` → `deck downloads` |
 
-To use Deck as your default browser, choose **Deck → Set as Default Browser** from the app menu.
+Agents confirm before anything hard to undo, such as posting, paying, deleting or sending. Full command reference: `deck help`.
 
-The build uses `swiftc` from the Command Line Tools; Xcode is not required. Signing every build with the same certificate keeps macOS permissions (such as Downloads folder access) across rebuilds.
+## How it works
 
-## How agents use it
+- The app listens on a local Unix socket (mode 600). The CLI sends one JSON line per command and prints the reply.
+- `deck read` returns the page text and numbers every actionable element (`@e1`, `@e2`, …). Action commands take those refs.
+- Agent scripts run in a separate WebKit content world, so pages cannot see or tamper with them.
+- Sleeping tabs give their web process back to the system and reload where you left off.
 
-```sh
-deck help              # every command and how to use it
-deck tabs              # open tabs, including hibernated ones
-deck find tripo        # search titles, URLs and page text
-deck read 3            # page text plus actionable elements (@e1 …)
-deck click 3 @e12      # act on an element
-deck shot 3            # screenshot, prints the PNG path
-```
+## Documentation
 
-`deck help` is the single source of truth for commands. If the app is not running, the CLI launches it in the background.
+- [User guide](docs/guide.md): tabs and sleep, private and headless tabs, dialogs and permissions, data files, settings, limitations
+- [Development](docs/development.md): building, project layout, adding a command, design tokens, translations
 
-The Claude skill in `skill/deck` teaches Claude Code when to reach for Deck (for example "check the page I have open") and to confirm before irreversible actions such as posting, paying or deleting.
+## Status
 
-### Headless tabs
-
-```sh
-deck open localhost:3000 --headless          # isolated storage, no cookies or logins
-deck open github.com --headless --login      # shares your logins
-```
-
-Headless tabs never appear in the sidebar, never switch your current tab and show no yellow markers. They render in an off-screen 1280×820 window, so `read`, `click` and `shot` behave as they do on normal tabs. Up to 4 can be open; each closes itself after 10 idle minutes. Downloads go to `$TMPDIR/deck/downloads/`, file pickers are filled with `deck upload`, and camera, microphone and external-app requests are refused.
-
-## Browser features
-
-- **Tab hibernation.** Only the tab you are viewing stays alive. A tab you leave hibernates after 15 seconds and reloads at the same scroll position when you return. Tabs playing audio, using the camera, showing a dialog or recently driven by an agent are kept awake. Pin a tab awake with the cup button or right-click → **Keep Awake**.
-- **Private tabs** (⇧⌘N) live in the sidebar next to normal tabs, share one cookie jar among themselves and leave nothing behind when the last one closes.
-- **Address bar autocompletion** from bookmarks and frequently visited sites; ⌘↑ / ⌘↓ move between tabs.
-- **Site dialogs and permissions** appear as sheets on the page card, so other tabs stay usable. Camera, microphone, location, notifications, pop-ups and multiple downloads can be remembered per site. Passwords are saved in the macOS login keychain.
-- **Error pages** for offline, unknown host, refused connection (with a dev-server hint for `localhost`), timeouts and certificate errors.
-
-Tune hibernation with `defaults`:
-
-```sh
-defaults write dev.deck.browser sleepAfter -int 60   # seconds before a tab hibernates
-```
-
-## Data
-
-Stored in `~/Library/Application Support/deck/`: `session.json`, `bookmarks.json`, `history.json` (last 5,000 visits), `permissions.json`, `password-never.json`, and the CLI socket `deck.sock` (mode 600). Cookies live in the default WebKit data store. Private and headless tabs are never written to these files.
-
-## Layout
-
-```
-Sources/
-  DeckProtocol/  socket protocol shared by the app and the CLI (one JSON line in, one JSON line out)
-  deck/          the CLI
-  DeckApp/
-    Browser/     tabs, hibernation, bookmarks, history, downloads, WKWebView delegates, page scripts
-    UI/          SwiftUI views: sidebar, address bar, page card, sheets, popovers, headless host window
-    Control/     socket server and command registry (commands register themselves; help is generated)
-    Design/      generated design tokens
-design/          tokens.js, the single source of color, spacing and type tokens
-tools/           token generator (design/tokens.js → Tokens.swift)
-scripts/         build, install, signing setup
-skill/deck/      Claude skill
-```
-
-To add a command, create a file in `Sources/DeckApp/Control/`, register a `Command` (its `summary`, `details` and `examples` become `deck help`), and call its `register` from `CommandRegistry.standard`. Commands that change the page set `mutates: true`, which makes them respect the Stop button and show the yellow markers.
-
-User-facing text in the app goes through `L("English text")`; add its Korean translation to `Resources/ko.lproj/Localizable.strings`. CLI output stays plain English.
-
-The full design notes (in Korean) are in [README.ko.md](README.ko.md).
+Deck is early (0.1). There are no signed releases yet, so you build it from source. Known limitations are listed in the [user guide](docs/guide.md#limitations). Issues and pull requests are welcome.
 
 ## License
 
-[MIT](LICENSE). Bundled Pretendard fonts are under the SIL Open Font License; see `Resources/Fonts/LICENSE.txt`.
+[MIT](LICENSE). Bundled Pretendard fonts are under the SIL Open Font License.

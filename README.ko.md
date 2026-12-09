@@ -1,209 +1,75 @@
+<div align="center">
+
+<img src="assets/icon.png" width="96" height="96" alt="Deck" />
+
 # Deck
+
+**macOS용 가벼운 AI 브라우저.<br>코딩 에이전트가 로그인된 내 탭에서 그대로 일합니다.**
+
+<img src="https://img.shields.io/badge/macOS-14%2B-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
+<img src="https://img.shields.io/badge/Swift-WebKit-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift + WebKit" />
+<img src="https://img.shields.io/badge/app-12%20MB-FFD000?style=flat-square" alt="12 MB app" />
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
 
 [English](README.md) · **한국어**
 
-가볍고, 에이전트와 같이 쓰는 macOS 브라우저입니다. 사람은 탭 UI로 쓰고, Claude와 Codex는 `deck` CLI로 같은 탭과 같은 로그인을 씁니다.
+</div>
 
-앱 화면은 macOS 언어를 따라 한국어 또는 영어로 나오고, `deck` CLI 출력은 영어입니다. 번역은 `Resources/ko.lproj/Localizable.strings`에 있습니다(키는 코드의 `L("English")` 문구).
+<p align="center"><img src="assets/screenshot.png" width="820" alt="Claude가 링크를 누르는 Deck 화면: 페이지에 노란 테두리, 대상 링크에 'Click · @e15' 노란 링, 사이드바에 'Claude is in control'과 정지 버튼" /></p>
 
-## 설치
+Deck은 매일 쓸 수 있는 작은 macOS 네이티브 브라우저입니다. Claude Code, Codex처럼 셸 명령을 실행할 수 있는 에이전트라면 `deck` CLI로 Deck을 다룹니다. 지금 보고 있는 탭을 읽고, 내 로그인으로 클릭하고 입력하며, 모든 조작이 화면에 노란색으로 표시됩니다.
+
+에이전트에게 웹을 맡기면 보통 무언가를 포기해야 합니다. 헤드리스 브라우저는 어디에도 로그인되어 있지 않습니다. 확장 프로그램은 일하는 동안 내 Chrome을 차지합니다. Chromium 기반 AI 브라우저는 무겁고 자체 에이전트가 따라옵니다. Deck은 브라우저 자체입니다. 가볍고, 내 세션을 그대로 쓰고, 이미 쓰는 에이전트 무엇이든 붙일 수 있습니다.
+
+## 왜 Deck인가
+
+- **가볍습니다.** 시스템 WebKit 위의 네이티브 Swift이고, Chromium을 싣지 않습니다. 앱은 12MB입니다. 뒤쪽 탭은 동면해 메모리를 돌려주고, 깨어 있는 탭은 최대 6개입니다.
+- **내 에이전트, 내 로그인.** 확장 프로그램도, 원격 디버깅 포트도, 자동화용 프로필도 없습니다. 에이전트가 내가 쓰는 바로 그 탭에서 일합니다.
+- **모든 조작이 보이고, 멈출 수 있습니다.** 탭, 페이지 테두리, 대상 요소가 노랗게 표시됩니다. 사이드바의 **정지**를 누르면 조작이 모두 막히고 읽기만 계속됩니다.
+- **검수용 헤드리스 탭.** 에이전트가 화면 밖 탭을 빈 저장소나 내 로그인으로 열어, 내 화면을 건드리지 않고 자기 작업을 확인합니다.
+
+## 빠른 시작
+
+macOS 14 이상(Apple Silicon), Xcode Command Line Tools(`xcode-select --install`), Node.js가 필요합니다.
 
 ```sh
-scripts/install.sh
+git clone https://github.com/dimvi/deck.git && cd deck
+scripts/setup-signing.sh            # 한 번만: 로컬 서명 인증서
+scripts/build.sh && scripts/install.sh
 ```
 
-다음 세 가지를 설치합니다.
+`~/Applications/deck.app`, `~/.local/bin`의 `deck` CLI(`PATH`에 들어 있어야 합니다), Claude Code용 스킬이 설치됩니다. 기본 브라우저로 쓰려면 **Deck → 기본 브라우저로 설정**을 누릅니다.
 
-| 무엇 | 위치 |
+## 에이전트에게 시키기
+
+스킬을 설치하면 Claude Code가 알아서 Deck을 씁니다. 다른 에이전트는 `AGENTS.md`에 한 줄만 적으면 됩니다: *"Use the `deck` CLI to read and drive my browser. Run `deck help` first."*
+
+| 이렇게 말하면 | 에이전트가 실행 |
 |---|---|
-| 앱 | `~/Applications/deck.app` |
-| CLI | `~/.local/bin/deck` (앱 안의 `deck-cli`에 대한 링크) |
-| Claude 스킬 | `~/.claude/skills/deck` (이 저장소의 `skill/deck`에 대한 링크) |
+| "지금 열어 둔 페이지 요약해 줘" | `deck tabs` → `deck read current` |
+| "Jira 탭 찾아서 막힌 일 알려 줘" | `deck find jira` → `deck read 5` |
+| "내 메모 보고 이 양식 채워 줘" | `deck read 3` → `deck type 3 @e7 "…"` (제출 전에 물어봄) |
+| "localhost:3000 열어서 가입 화면 확인해 줘" | `deck open localhost:3000 --headless` → `deck shot 9` |
+| "지난달 청구서 받아 줘" | `deck click 4 @e21` → `deck downloads` |
 
-기본 브라우저로 쓰려면 앱 메뉴에서 **Deck → 기본 브라우저로 설정**을 누릅니다.
+글 올리기, 결제, 삭제, 메시지 보내기처럼 되돌리기 어려운 일은 하기 전에 묻습니다. 전체 명령은 `deck help`에 있습니다.
 
-## 에이전트가 쓰는 방법
+## 동작 방식
 
-```sh
-deck help              # 모든 명령과 사용법
-deck tabs              # 열린 탭(동면 탭 포함)
-deck find tripo        # 제목·주소·본문에서 찾기
-deck read 3            # 본문과 조작할 수 있는 요소(@e1 …)
-deck click 3 @e12      # 조작
-```
+- 앱이 로컬 유닉스 소켓(권한 600)으로 명령을 받습니다. CLI는 명령마다 JSON 한 줄을 보내고 답을 출력합니다.
+- `deck read`는 페이지 본문과 함께 조작할 수 있는 요소마다 번호(`@e1`, `@e2`, …)를 붙여 돌려줍니다. 조작 명령은 이 번호를 받습니다.
+- 에이전트 스크립트는 별도 WebKit content world에서 돌아서 페이지가 보거나 건드릴 수 없습니다.
+- 동면한 탭은 웹 프로세스를 시스템에 돌려주고, 다시 열면 보던 자리에서 불러옵니다.
 
-명령 목록은 `deck help`가 단일 원천입니다. 스킬 문서에는 명령을 적지 않습니다. CLI를 부를 때 앱이 꺼져 있으면 CLI가 앱을 뒤쪽에서 실행합니다.
+## 문서
 
-조작 명령을 실행하는 동안에는 사용자 화면에 노란 표시가 뜹니다(탭 배지, 페이지 테두리, 대상 링). 사이드바 하단의 **정지** 버튼을 누르면 조작 명령이 막히고, 읽기 명령만 계속 쓸 수 있습니다.
+- [사용 설명서](docs/guide.ko.md): 탭과 동면, 시크릿·헤드리스 탭, 대화상자와 권한, 데이터 파일, 설정, 한계
+- [개발](docs/development.ko.md): 빌드, 구조, 명령 추가, 디자인 토큰, 번역
 
-### 헤드리스 탭
+## 상태
 
-사용자 화면과 상관없는 검수·테스트는 헤드리스 탭에서 합니다.
+Deck은 초기 버전(0.1)입니다. 서명된 배포판이 아직 없어 소스에서 빌드합니다. 알려진 한계는 [사용 설명서](docs/guide.ko.md#한계)에 있습니다. 이슈와 PR 환영합니다.
 
-```sh
-deck open localhost:3000 --headless          # 이 탭만의 빈 저장소(쿠키·로그인 없음)
-deck open github.com --headless --login      # 사용자 로그인을 같이 쓴다
-```
+## 라이선스
 
-- 사이드바에 나타나지 않고, 사용자 화면에 노란 표시를 띄우지 않으며, 지금 탭을 바꾸지 않습니다. 웹뷰는 화면 밖 숨은 창(1280×820)에 붙어 있어서 `read`, `click`, `shot` 같은 명령이 일반 탭과 똑같이 동작합니다.
-- 동면하지 않습니다. 대신 마지막 명령 뒤 10분 동안 명령이 없으면 저절로 닫힙니다. 동시에 4개까지 열 수 있고, 페이지가 연 팝업(로그인 창 등)은 이 수에 넣지 않습니다.
-- 사용자 화면에 드러나는 일은 막습니다. 다운로드는 임시 폴더(`$TMPDIR/deck/downloads/`)에 받고 경로를 `deck tabs`에 보여 줍니다. 파일 선택 창은 띄우지 않으므로 `deck upload`로 파일을 미리 넣습니다. 카메라·마이크 권한은 거절하고, `mailto:` 같은 외부 앱 주소는 열지 않습니다.
-- 헤드리스 탭이 있으면 사이드바 탭 목록 아래에 "헤드리스 탭" 줄이 생깁니다. 누르면 팝오버에 헤드리스 탭마다 제목·주소·저장소 종류(빈 저장소/로그인 공유/팝업)가 나오고, 탭을 하나씩 닫거나 모두 닫거나 LLM 조작을 정지할 수 있습니다.
-
-## 주소창 자동완성
-
-주소 앞부분을 치면 나머지를 이어서 채우고, 엔터를 누르면 그 사이트 첫 화면을 엽니다(`git` → `github.com`). `www.`는 치지 않아도 됩니다.
-
-- 즐겨찾기에 있는 사이트를 먼저, 그다음 많이 방문한 사이트를 채웁니다. 첫 화면을 열었거나 세 번 이상 방문한 사이트만 채우고, 로그인하느라 거쳐 간 사이트(`accounts.`, `login.` 등)는 채우지 않습니다.
-- 친 글자 그대로 검색하려면 ⌫로 채운 부분을 지우거나 ↓로 검색 줄을 고릅니다.
-- 한글을 조합하는 중에는 채우지 않습니다.
-
-## 탭 이동
-
-⌘↑·⌘↓는 사이드바에서 바로 위·아래 탭으로 옮깁니다. 끝에서는 반대쪽 끝으로 넘어갑니다. 웹페이지 입력칸이나 주소창에 커서가 있어도 탭을 옮깁니다.
-
-사이드바의 탭과 즐겨찾기는 끌어서 순서를 바꿉니다. 행의 위쪽 절반에 놓으면 그 앞, 아래쪽 절반에 놓으면 그 뒤로 들어갑니다.
-
-## 시크릿 탭
-
-사이드바 "새 탭" 줄 오른쪽의 시크릿 버튼, **파일 → 새 시크릿 탭**, ⇧⌘N 중 하나로 엽니다. 시크릿 창을 따로 띄우지 않고, 사이드바 안에 일반 탭과 함께 놓입니다.
-
-- 시크릿 탭을 보는 동안에는 사이드바와 도구 막대 바탕이 보라빛 어두운 색(`secret-chrome`)으로 바뀌고, 주소창에 "시크릿" 칩이 붙습니다. 시크릿 탭 줄에는 보라색 아이콘이 붙습니다.
-
-- 시크릿 탭끼리는 로그인을 공유합니다. 마지막 시크릿 탭을 닫으면 그 쿠키와 사이트 데이터는 모두 사라집니다.
-- 세션 복원, 방문 기록, 닫은 탭 다시 열기(⌘⇧T)에 남지 않습니다. 앱을 끄면 시크릿 탭도 사라집니다.
-- 동면은 일반 탭과 같은 규칙을 따르고, 동면했다 깨어나도 시크릿 로그인은 유지됩니다.
-- 시크릿 탭에서 ⌘-클릭이나 팝업으로 연 탭도 시크릿 탭이 됩니다.
-
-## 대화상자와 사이트 권한
-
-웹페이지가 띄우는 경고창과 권한 요청은 모두 웹페이지 카드 위쪽에 붙는 시트로 뜹니다. 시트가 떠 있는 동안 그 탭만 가려지고, 다른 탭과 사이드바는 그대로 쓸 수 있습니다.
-
-| 종류 | 동작 |
-|---|---|
-| `alert`·`confirm`·`prompt` | 출처(사이트 주소)를 위에 보여 준다. 한 페이지에서 두 번째 대화상자부터 "이 페이지의 대화상자 그만 받기"를 고를 수 있다 |
-| 나가기 확인(beforeunload) | 탭을 닫거나 다른 주소로 이동할 때 페이지가 요청하면 묻는다 |
-| HTTP 로그인(Basic·Digest·NTLM) | 아이디·비밀번호를 받는다. 세 번 틀리면 취소한다. 암호화되지 않은 연결이면 경고를 붙인다 |
-| 카메라·마이크·화면 공유·위치 | 허용/허용 안 함. "이 사이트에 대해 기억"을 고르면 사이트별로 저장한다 |
-| 외부 앱 열기(`zoommtg:` 등) | 열 앱 이름과 아이콘을 보여 준다. 사용자가 직접 누른 `mailto:`·`tel:`은 묻지 않는다 |
-| 여러 파일 다운로드 | 한 페이지에서 두 번째 다운로드부터 묻는다 |
-| 응답 없음 | 페이지가 멈추면 "기다리기/다시 불러오기"를 묻고, 응답이 돌아오면 시트를 닫는다 |
-
-알림 권한, 비밀번호 저장 제안, 차단한 팝업은 주소창 오른쪽에 표시(종, 열쇠, 팝업 개수)를 띄우고 그 아래 팝오버에서 답합니다. 주소창 왼쪽의 자물쇠를 누르면 사이트 정보 팝오버가 열리고, 사이트별 권한(카메라, 마이크, 위치, 알림, 팝업, 여러 파일 다운로드)을 바꾸거나 쿠키를 지울 수 있습니다.
-
-- 팝업: 사용자 동작(클릭 등) 없이 연 창은 막고 주소창에 개수를 보여 줍니다. `deck` 명령으로 연 창은 사용자 동작으로 보고 막지 않습니다.
-- 비밀번호: 로그인 양식을 제출하면 저장을 제안하고, 저장한 계정은 로그인 칸에 포커스가 가면 목록으로 보여 줍니다. 비밀번호는 macOS 로그인 키체인(인터넷 암호, 작성자 코드 `DECK`)에 저장합니다.
-- 웹 알림: 허용한 사이트의 알림은 macOS 알림으로 보냅니다. 알림을 누르면 그 탭으로 갑니다.
-- 오류 화면: 오프라인, 사이트를 찾을 수 없음(방문 기록에서 비슷한 주소 제안), 연결 거부(`localhost`면 개발 서버 안내), 시간 초과, 인증서 오류(세부 정보에서 인증서 보기)를 원인별로 보여 줍니다.
-- 웹 프로세스가 죽으면 한 번은 다시 불러오고, 30초 안에 두 번 죽으면 충돌 화면을 띄웁니다.
-- 그 밖의 표시: 확대 비율 HUD, 전체 화면 진입 안내, 토스트(탭 닫기 되돌리기, 링크 복사, 즐겨찾기 추가, 다운로드 완료·실패), 진행 중인 다운로드가 있을 때 종료 확인.
-
-에이전트는 `deck dialog`로 시트에 답하고, `deck tabs`에서 탭마다 대화상자·충돌·오류·팝업 차단 상태를 봅니다.
-
-## 구조
-
-```
-Sources/
-  DeckProtocol/    앱과 CLI가 주고받는 소켓 규약 (JSON 한 줄 요청 → JSON 한 줄 응답)
-  deck/            CLI. 인자를 앱에 넘기고 결과를 출력한다
-  DeckApp/
-    Browser/       탭·동면·즐겨찾기·방문 기록·다운로드 상태(Browser), 탭의 저장소 종류(Models의 TabStorage), WKWebView 위임(WebController), 페이지 조작 스크립트(AgentScript)
-                   사이트 권한 저장(SitePermissions), 권한·알림·로그인 요청 처리(SiteRequests), 키체인 비밀번호(Credentials),
-                   로그인 양식·알림 심 스크립트(PageScripts), WebKit 사설 API 호출(WebKitSPI)
-    UI/            SwiftUI 화면: 사이드바, 주소창, 웹페이지 카드, 메뉴. 헤드리스 탭을 붙이는 화면 밖 숨은 창(HeadlessHost)
-                   시트(Sheets), 오류·충돌 화면(SystemPages), 주소창 팝오버(Popovers), 토스트·확대 HUD·찾기 바·주소창 표시(Indicators)
-    Control/       소켓 서버와 명령 레지스트리. 기능 모듈이 명령을 등록하면 help가 자동으로 만들어진다
-    Design/        Tokens.swift(자동 생성)와 토큰 적용 도구(Theme.swift)
-design/            tokens.js: 색·간격·글자 토큰의 단일 원천
-tools/             gen-tokens.mjs: design/tokens.js → Tokens.swift
-scripts/           build.sh(빌드), install.sh(설치), setup-signing.sh(서명 인증서 만들기)
-skill/deck/        Claude 스킬
-```
-
-### 기능을 붙이는 방법
-
-1. `Sources/DeckApp/Control/`에 명령 파일을 만들고 `Command`를 등록합니다. 설명(`summary`, `details`, `examples`)이 곧 `deck help` 내용입니다.
-2. `CommandRegistry.standard`에서 그 모듈의 `register`를 부릅니다.
-3. 페이지를 바꾸는 명령은 `mutates: true`로 둡니다. 정지 버튼에 막히고, 실행 중에 `markAgent`로 화면에 표시를 띄웁니다.
-
-### 디자인 토큰
-
-`design/tokens.js`를 고친 뒤 `node tools/gen-tokens.mjs`를 실행합니다. `scripts/build.sh`도 빌드 전에 이 생성기를 실행합니다. `Tokens.swift`는 직접 고치지 않습니다.
-
-## 빌드
-
-```sh
-scripts/build.sh      # 결과: .build/deck/deck.app, .build/deck/deck
-```
-
-처음 한 번은 서명 인증서를 만듭니다.
-
-```sh
-scripts/setup-signing.sh   # 로그인 키체인에 자체 서명 인증서 "Deck Local"을 만든다
-```
-
-빌드 스크립트는 이 인증서로 앱을 서명합니다. 서명이 매번 같아야 macOS가 다시 빌드한 앱을 같은 앱으로 보고, 앞서 허용한 권한(다운로드 폴더 접근 등)을 다시 묻지 않습니다. 인증서가 없으면 임시 서명으로 빌드하고 경고를 출력합니다.
-
-Xcode 없이 Command Line Tools의 `swiftc`로 빌드합니다. 지금 설치된 Command Line Tools는 SwiftPM 매니페스트 라이브러리와 인터페이스 버전이 맞지 않아 `swift build`가 실패합니다. 그래서 `Package.swift` 대신 빌드 스크립트를 씁니다.
-
-## 데이터
-
-`~/Library/Application Support/deck/`에 저장합니다.
-
-| 파일 | 내용 |
-|---|---|
-| `session.json` | 앱을 다시 켤 때 복원할 탭. 지금 탭과 "동면하지 않기"를 켠 탭만 불러오고 나머지는 동면 상태로 복원한다 |
-| `bookmarks.json` | 즐겨찾기 |
-| `history.json` | 방문 기록 (최근 5000개) |
-| `deck.sock` | CLI 소켓 (권한 600) |
-| `permissions.json` | 사이트별 권한 결정 (`www.`를 뗀 호스트별) |
-| `password-never.json` | 비밀번호 저장을 묻지 않을 사이트 |
-
-쿠키와 로그인은 WebKit 기본 데이터 저장소에 남습니다. 시크릿 탭과 헤드리스 탭은 위 파일에 남지 않고, `--login` 없이 연 헤드리스 탭과 시크릿 탭의 쿠키는 메모리에만 있다가 탭을 닫으면 사라집니다.
-
-## 동면
-
-리소스를 덜 쓰도록 지금 보고 있는 탭만 살려 두고, 나머지 탭은 동면시킵니다. 동면한 탭은 웹 프로세스가 종료되어 메모리를 쓰지 않습니다. 탭을 다시 열면 보던 위치에서 페이지를 다시 불러옵니다.
-
-- 다른 탭으로 옮기면, 떠난 탭은 15초 뒤 동면합니다. 잠깐 오가는 동안에는 상태가 유지됩니다.
-- 탭에 마우스를 올리면 나오는 컵 버튼이나 우클릭 → **동면하지 않기**로, 탭을 계속 깨워 둘 수 있습니다. 켜 둔 탭에는 노란 컵이 늘 보이고, 앱을 다시 켜도 유지되며, 상한을 넘어도 동면하지 않습니다. 직접 동면시키면(⌥⌘S, `deck sleep`) 풀립니다.
-- 다음 탭은 바로 재우지 않습니다.
-  - 소리를 내거나 카메라·마이크를 쓰는 탭
-  - 대화상자가 떠 있는 탭
-  - 처음 불러오는 중인 뒤쪽 탭 (최대 1분)
-  - `deck` 명령으로 다룬 탭 (2분 동안). 에이전트가 다음 명령을 준비하는 동안 페이지 상태가 사라지지 않게 합니다.
-  - 로그인 팝업과 그 팝업을 연 탭 (둘 중 하나를 보고 있는 동안)
-- 위 예외로 깨워 둔 탭이 늘어나도, 살아 있는 탭은 상한(기본 6개)을 넘지 않습니다.
-
-설정은 `defaults`로 바꿉니다.
-
-```sh
-defaults write dev.deck.browser sleepAfter -int 60   # 동면까지 기다리는 시간(초)
-defaults write dev.deck.browser maxLive -int 8       # 살아 있는 탭 상한
-defaults write dev.deck.browser headlessIdle -int 1200   # 헤드리스 탭이 저절로 닫히기까지 기다리는 시간(초)
-```
-
-## 격리 실행 (검수용)
-
-`DECK_HOME`을 주고 앱을 실행하면 사용자 Deck과 완전히 분리된 인스턴스가 뜹니다. 화면 검수나 자동 테스트에 씁니다.
-
-```sh
-export DECK_HOME=/tmp/deck-test
-.build/deck/deck.app/Contents/MacOS/deck &   # 앱 (CLI가 대신 실행해 주지 않는다)
-.build/deck/deck open http://127.0.0.1:8765/ # 같은 DECK_HOME을 준 CLI는 이 인스턴스에 붙는다
-```
-
-- 데이터 파일은 `$DECK_HOME`에, 다운로드는 `$DECK_HOME/Downloads`에 둡니다. 쿠키·로그인도 별도 저장소를 씁니다.
-- 소켓은 사용자 임시 폴더의 `deck-<해시>.sock`입니다. 해시는 `DECK_HOME` 경로로 정하므로 경로마다 다른 인스턴스가 됩니다.
-- 앱은 Dock에 나타나지 않고 활성화하지도 않습니다. 창은 바탕화면 바로 위 층에 깔려서 사용자 화면을 가리지 않지만, `screencapture -l <창 번호>`로 찍을 수 있습니다.
-- 키체인 비밀번호는 작성자 코드 `DKTS`로 따로 저장합니다.
-- `DECK_APPEARANCE=light` 또는 `dark`를 함께 주면 시스템 설정과 상관없이 그 모양으로 그립니다.
-
-## 지금 한계
-
-- 클릭과 키 입력은 페이지 안에서 JS 이벤트로 보냅니다. 사람의 실제 입력만 받는 일부 사이트에서는 동작하지 않을 수 있습니다.
-- 확장 프로그램, 동기화, 프로필은 아직 없습니다.
-- 나가기 확인, 응답 없음 감지, 화면 공유·위치 권한, 팝업의 사용자 동작 판정, 탭 소리 끄기는 WebKit 사설 API를 씁니다. 셀렉터가 없는 macOS 버전에서는 해당 기능만 꺼지고(예: 나가기 확인 없이 닫힘) 앱은 동작합니다.
-- 카메라·마이크는 macOS 권한 창이 먼저 뜨고, 허용한 뒤에야 Deck이 사이트별로 묻습니다.
-- 사이트별 자동 재생 설정은 없습니다. WebKit이 웹뷰 단위로만 자동 재생 정책을 받기 때문입니다.
-- 헤드리스 탭에서도 조작 명령은 페이지 안에 노란 배지와 대상 링을 그립니다. 사용자 화면에는 보이지 않지만 `deck shot` 캡처에는 찍힙니다.
+[MIT](LICENSE). 함께 넣은 Pretendard 글꼴은 SIL Open Font License를 따릅니다.
