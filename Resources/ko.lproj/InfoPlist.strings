@@ -1,0 +1,4 @@
+/* Korean translations of Info.plist strings */
+"NSCameraUsageDescription" = "웹페이지가 카메라를 쓰려고 합니다.";
+"NSMicrophoneUsageDescription" = "웹페이지가 마이크를 쓰려고 합니다.";
+"NSLocationUsageDescription" = "웹페이지가 위치를 쓰려고 합니다.";

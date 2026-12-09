@@ -1,0 +1,16 @@
+# Build output (scripts/build.sh)
+.build/
+
+# macOS
+.DS_Store
+
+# Editors and tools
+.vscode/
+.idea/
+*.swp
+.claude/settings.local.json
+
+# Local-only design mockups, icon sources and design notes (tokens live in design/tokens.js)
+mockups/
+tools/make-icon.swift
+docs/superpowers/
