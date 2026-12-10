@@ -1,0 +1,4 @@
+/* Spanish translations of Info.plist strings */
+"NSCameraUsageDescription" = "Una página web quiere usar la cámara.";
+"NSMicrophoneUsageDescription" = "Una página web quiere usar el micrófono.";
+"NSLocationUsageDescription" = "Una página web quiere usar tu ubicación.";

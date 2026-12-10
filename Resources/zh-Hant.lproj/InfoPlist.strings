@@ -1,0 +1,4 @@
+/* Traditional Chinese (Taiwan) translations of Info.plist strings */
+"NSCameraUsageDescription" = "網頁想要使用相機。";
+"NSMicrophoneUsageDescription" = "網頁想要使用麥克風。";
+"NSLocationUsageDescription" = "網頁想要使用你的位置。";

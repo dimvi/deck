@@ -1,0 +1,4 @@
+/* Russian translations of Info.plist strings */
+"NSCameraUsageDescription" = "Веб-страница хочет использовать камеру.";
+"NSMicrophoneUsageDescription" = "Веб-страница хочет использовать микрофон.";
+"NSLocationUsageDescription" = "Веб-страница хочет узнать вашу геопозицию.";

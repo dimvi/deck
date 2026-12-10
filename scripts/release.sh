@@ -16,7 +16,8 @@ mkdir -p "$OUT"
 rm -f "$ZIP"
 # ditto keeps the bundle's symlinks, permissions and signature intact
 ditto -c -k --keepParent .build/deck/deck.app "$ZIP"
-shasum -a 256 "$ZIP" | tee "$ZIP.sha256"
+# bare file name, so `shasum -a 256 -c` works next to the downloaded zip
+(cd "$OUT" && shasum -a 256 "$(basename "$ZIP")" | tee "$(basename "$ZIP").sha256")
 
 echo
 echo "Release file: $ZIP"

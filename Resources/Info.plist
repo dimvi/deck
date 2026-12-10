@@ -14,7 +14,7 @@
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleLocalizations</key><array><string>en</string><string>ko</string></array>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>ko</string><string>ja</string><string>zh-Hans</string><string>zh-Hant</string><string>es</string><string>fr</string><string>de</string><string>pt-BR</string><string>ru</string><string>it</string></array>
   <!-- Web pages must be able to load plain http:// URLs (blocked by default on macOS, error -1022) -->
   <key>NSAppTransportSecurity</key>
   <dict>
