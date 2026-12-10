@@ -23,6 +23,14 @@ final class DeckWindow: NSWindow {
            NSApp.mainMenu?.performKeyEquivalent(with: event) == true { return true }
         return super.performKeyEquivalent(with: event)
     }
+
+    /// A background tab's web view stays in the window but hidden. When its page calls focus() (for example a chat composer
+    /// autofocusing after load), WebKit asks the window to make it first responder, which would pull keyboard focus away from
+    /// the address bar or the visible page. A hidden view can never be typed into, so refuse it.
+    override func makeFirstResponder(_ responder: NSResponder?) -> Bool {
+        if let view = responder as? NSView, view.isHiddenOrHasHiddenAncestor { return false }
+        return super.makeFirstResponder(responder)
+    }
 }
 
 @MainActor
