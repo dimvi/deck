@@ -9,6 +9,15 @@ VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resourc
 OUT=.build/release
 ZIP="$OUT/Deck-$VERSION-macos-arm64.zip"
 
+# CHANGELOG.md must have a section for this version; it becomes the release notes.
+NOTES="$OUT/notes-$VERSION.md"
+mkdir -p "$OUT"
+awk -v v="$VERSION" '/^## /{p = ($2 == v)} p && !/^## /' CHANGELOG.md > "$NOTES"
+if ! grep -q '[^[:space:]]' "$NOTES"; then
+  echo "CHANGELOG.md has no \"## $VERSION\" section. Rename Unreleased to it before releasing." >&2
+  exit 1
+fi
+
 scripts/build.sh
 codesign --verify --deep --strict .build/deck/deck.app
 
@@ -22,4 +31,4 @@ ditto -c -k --keepParent .build/deck/deck.app "$ZIP"
 echo
 echo "Release file: $ZIP"
 echo "Publish with:"
-echo "  gh release create v$VERSION \"$ZIP\" \"$ZIP.sha256\" --title \"Deck $VERSION\" --notes-file <notes.md>"
+echo "  gh release create v$VERSION \"$ZIP\" \"$ZIP.sha256\" --title \"Deck $VERSION\" --notes-file \"$NOTES\""

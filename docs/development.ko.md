@@ -24,7 +24,7 @@ Xcode 없이 Command Line Tools의 `swiftc`로 빌드합니다. 지금 설치된
 scripts/release.sh   # 결과: .build/release/Deck-<버전>-macos-arm64.zip과 .sha256
 ```
 
-릴리즈하기 전에 `CHANGELOG.md`의 **Unreleased** 섹션 제목을 버전과 날짜로 바꿉니다. 그 섹션이 릴리즈 노트(`--notes-file`)가 됩니다. 버전은 `Resources/Info.plist`의 `CFBundleShortVersionString`에서 읽습니다. 스크립트가 zip을 올리는 `gh release create` 명령을 출력합니다. 릴리즈는 Apple Developer ID가 아닌 로컬 "Deck Local" 인증서로 서명하므로 공증되지 않습니다. 사용자가 여는 방법은 README에 있습니다. 매번 같은 인증서로 서명해야 업데이트해도 macOS 권한이 유지됩니다.
+릴리즈하기 전에 `CHANGELOG.md`의 **Unreleased** 섹션 제목을 버전과 날짜로 바꿉니다. `release.sh`는 그 섹션이 없으면 중단하고, 있으면 그 내용을 릴리즈 노트 파일로 만듭니다. 버전은 `Resources/Info.plist`의 `CFBundleShortVersionString`에서 읽습니다. 스크립트가 zip을 올리는 `gh release create` 명령을 출력합니다. 릴리즈는 Apple Developer ID가 아닌 로컬 "Deck Local" 인증서로 서명하므로 공증되지 않습니다. 사용자가 여는 방법은 README에 있습니다. 매번 같은 인증서로 서명해야 업데이트해도 macOS 권한이 유지됩니다.
 
 앱 안에 Claude 스킬(`Contents/Resources/skill/deck`)이 들어 있고, `scripts/install.sh`를 돌리지 않은 사용자는 **Deck → 명령줄 도구 설치…**로 CLI와 스킬을 연결합니다.
 

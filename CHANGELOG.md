@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to Deck. Add an entry under **Unreleased** with each user-visible change; at release time, rename that section to the version and date, and use it as the release notes.
+Notable changes to Deck. Add an entry under **Unreleased** with each user-visible change; at release time, rename that section to `## <version> - <date>`; `scripts/release.sh` requires it and turns it into the release notes.
 
 ## Unreleased
 
