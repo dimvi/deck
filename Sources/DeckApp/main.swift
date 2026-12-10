@@ -24,6 +24,16 @@ final class DeckWindow: NSWindow {
         return super.performKeyEquivalent(with: event)
     }
 
+    /// WKWebView ignores the mouse's side buttons (buttons 4 and 5); Safari handles them itself, so Deck has to as well.
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .otherMouseDown, event.buttonNumber == 3 || event.buttonNumber == 4,
+           let wv = Browser.shared.activeTab?.webView {
+            if event.buttonNumber == 3 { wv.goBack() } else { wv.goForward() }
+            return
+        }
+        super.sendEvent(event)
+    }
+
     /// A background tab's web view stays in the window but hidden. When its page calls focus() (for example a chat composer
     /// autofocusing after load), WebKit asks the window to make it first responder, which would pull keyboard focus away from
     /// the address bar or the visible page. A hidden view can never be typed into, so refuse it.

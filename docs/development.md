@@ -24,7 +24,7 @@ To try a build without touching your everyday Deck, run an [isolated instance](g
 scripts/release.sh   # output: .build/release/Deck-<version>-macos-arm64.zip and its .sha256
 ```
 
-The version comes from `CFBundleShortVersionString` in `Resources/Info.plist`. The script prints the `gh release create` command to publish the zip. Releases are signed with the local "Deck Local" certificate, not an Apple Developer ID, so they are not notarized; the README explains how users open them. Signing every release with the same certificate keeps macOS permissions across updates.
+Before releasing, rename the **Unreleased** section of `CHANGELOG.md` to the version and date; that section is the release notes (`--notes-file`). The version comes from `CFBundleShortVersionString` in `Resources/Info.plist`. The script prints the `gh release create` command to publish the zip. Releases are signed with the local "Deck Local" certificate, not an Apple Developer ID, so they are not notarized; the README explains how users open them. Signing every release with the same certificate keeps macOS permissions across updates.
 
 The app bundles the Claude skill in `Contents/Resources/skill/deck`, and **Deck → Install Command Line Tool…** links it and the CLI into place for users who did not run `scripts/install.sh`.
 
