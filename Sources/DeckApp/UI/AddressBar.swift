@@ -152,9 +152,12 @@ struct AddressField: View {
         .onHover { hover = $0 }
         .onTapGesture { if !model.editing { model.begin(with: tab) } }
         .onChange(of: browser.addressFocusRequest) { model.begin(with: browser.activeTab) }
-        // End editing when the tab changes mid-edit (so text typed for the previous tab doesn't linger in the new tab's address). An empty new tab gets focus back from NewTabPage
+        // At launch the restored tab is activated before this view exists, so its focus request is missed
+        .onAppear { if browser.activeTab?.isEmptyNewTab == true { model.begin(with: browser.activeTab) } }
+        // End editing when the tab changes mid-edit (so text typed for the previous tab doesn't linger in the new tab's address).
+        // An empty new tab is left alone: activate requests focus for it in the same update, and that restarts editing with empty text.
         .onChange(of: browser.activeID) {
-            guard model.editing else { return }
+            guard model.editing, browser.activeTab?.isEmptyNewTab != true else { return }
             model.editing = false
             // Let the keyboard work on the page we switched to right away
             if let page = browser.activeTab?.webView { page.window?.makeFirstResponder(page) }
@@ -286,7 +289,9 @@ private struct AddressTextField: NSViewRepresentable {
             DispatchQueue.main.async { [weak self, weak f] in
                 guard let self, let f, let window = f.window, needsFocus, model.editing else { return }
                 needsFocus = false
-                window.makeFirstResponder(f)
+                // At launch the window already gave the field focus on its own (it is the only text field).
+                // Calling makeFirstResponder again would end that editing session and close the address bar, so only select all.
+                if let editor = f.currentEditor() { editor.selectAll(nil) } else { window.makeFirstResponder(f) }
             }
         }
 

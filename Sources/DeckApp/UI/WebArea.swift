@@ -59,7 +59,7 @@ struct AgentGlow: View {
 
 /// New tab page. Type an address or search term right away; the suggestion list appears below.
 /// Empty new tab page: a large time and date, with a bar of bookmark icons below.
-/// Only the toolbar address bar takes input; a new tab gives that address bar focus.
+/// Only the toolbar address bar takes input; Browser.activate gives that address bar focus.
 struct NewTabPage: View {
     @Environment(Browser.self) private var browser
     private static let time: DateFormatter = {          // 21:40
@@ -102,11 +102,6 @@ struct NewTabPage: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .task(id: browser.activeID) {
-            // A blank tab has no web view, so let the user type in the address bar right away
-            try? await Task.sleep(for: .milliseconds(50))
-            browser.addressFocusRequest += 1
-        }
     }
 }
 

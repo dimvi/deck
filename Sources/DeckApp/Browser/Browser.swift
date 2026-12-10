@@ -161,6 +161,8 @@ final class Browser {
         enforceLiveLimit()
         container?.sync()
         scheduleSave()
+        // An empty new tab has nothing to show, so let the user type in the address bar right away
+        if tab.isEmptyNewTab { addressFocusRequest += 1 }
     }
 
     func close(_ tab: Tab) {

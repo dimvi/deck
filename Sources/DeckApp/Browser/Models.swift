@@ -136,6 +136,8 @@ final class Tab: Identifiable {
     }
 
     var isBlank: Bool { url == nil }
+    /// A blank tab the user opened (⌘T, +). A window a page opened already has a web view, so it is excluded even before its URL arrives.
+    var isEmptyNewTab: Bool { url == nil && webView == nil }
     var isSecret: Bool { if case .secret = storage { return true }; return false }
     /// Tabs kept in the session, history and closed-tab list. Private and headless tabs are not kept.
     var isRecorded: Bool { !isHeadless && !isSecret }
