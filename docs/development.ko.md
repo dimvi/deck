@@ -26,6 +26,8 @@ scripts/release.sh   # 결과: .build/release/Deck-<버전>-macos-arm64.zip과 .
 
 릴리즈하기 전에 `CHANGELOG.md`의 **Unreleased** 섹션 제목을 버전과 날짜로 바꿉니다. `release.sh`는 그 섹션이 없으면 중단하고, 있으면 그 내용을 릴리즈 노트 파일로 만듭니다. 버전은 `Resources/Info.plist`의 `CFBundleShortVersionString`에서 읽습니다. 스크립트가 zip을 올리는 `gh release create` 명령을 출력합니다. 릴리즈는 Apple Developer ID가 아닌 로컬 "Deck Local" 인증서로 서명하므로 공증되지 않습니다. 사용자가 여는 방법은 README에 있습니다. 매번 같은 인증서로 서명해야 업데이트해도 macOS 권한이 유지됩니다.
 
+Deck은 GitHub의 최신 릴리즈를 받아 스스로 업데이트합니다(`Updater`). `release.sh`가 만드는 `Deck-<버전>-macos-arm64.zip`과 `.zip.sha256` 파일 이름으로 릴리즈 파일을 찾으므로, 이 이름을 바꾸면 안 됩니다. 앱을 교체하기 전에 체크섬, 번들 ID와 버전, 그리고 새 앱이 실행 중인 앱과 같은 인증서로 서명되었는지를 확인합니다. 따라서 ad hoc 서명이나 다른 인증서로 서명한 빌드는 스스로 업데이트할 수 없습니다. 초안과 사전 릴리즈는 무시합니다. 격리 실행(`DECK_HOME`)에서는 업데이트를 확인하지 않습니다.
+
 앱 안에 Claude 스킬(`Contents/Resources/skill/deck`)이 들어 있고, `scripts/install.sh`를 돌리지 않은 사용자는 **Deck → 명령줄 도구 설치…**로 CLI와 스킬을 연결합니다.
 
 ## 구조
@@ -37,7 +39,8 @@ Sources/
   DeckApp/
     Browser/       탭·동면·즐겨찾기·방문 기록·다운로드 상태(Browser), 탭의 저장소 종류(Models의 TabStorage), WKWebView 위임(WebController), 페이지 조작 스크립트(AgentScript)
                    사이트 권한 저장(SitePermissions), 권한·알림·로그인 요청 처리(SiteRequests), 키체인 비밀번호(Credentials),
-                   로그인 양식·알림 심 스크립트(PageScripts), WebKit 사설 API 호출(WebKitSPI)
+                   로그인 양식·알림 심 스크립트(PageScripts), WebKit 사설 API 호출(WebKitSPI),
+                   GitHub 릴리즈 자동 업데이트(Updater)
     UI/            SwiftUI 화면: 사이드바, 주소창, 웹페이지 카드, 메뉴. 헤드리스 탭을 붙이는 화면 밖 숨은 창(HeadlessHost)
                    시트(Sheets), 오류·충돌 화면(SystemPages), 주소창 팝오버(Popovers), 토스트·확대 HUD·찾기 바·주소창 표시(Indicators)
     Control/       소켓 서버와 명령 레지스트리. 기능 모듈이 명령을 등록하면 help가 자동으로 만들어진다

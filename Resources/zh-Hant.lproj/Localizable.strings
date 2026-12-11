@@ -46,6 +46,7 @@
 "Can’t connect" = "無法連線";
 "Can’t find this site" = "找不到此網站";
 "Changes you made may not be saved." = "你所做的變更可能不會被儲存。";
+"Check for Updates…" = "檢查更新項目…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "找不到 Claude Code（~/.claude），因此未安裝技能。";
 "Claude is in control" = "Claude 正在操作";
 "Claude skill: %@" = "Claude 技能：%@";
@@ -68,8 +69,13 @@
 "Copy Link" = "拷貝連結";
 "Copy" = "拷貝";
 "Couldn't save the password to the keychain" = "無法將密碼儲存到鑰匙圈";
+"Couldn’t check for updates" = "無法檢查更新項目";
 "Cursor is in control" = "Cursor 正在操作";
 "Cut" = "剪下";
+"Deck %@ is available" = "Deck %@ 已推出";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "無法寫入 %@。請從 GitHub 下載更新並手動替換 App。";
+"Deck is up to date" = "Deck 已是最新版本";
+"Deck restarts and your tabs come back" = "Deck 將重新啟動，標籤頁會恢復";
 "Details" = "詳細資訊";
 "Developer Tools Help" = "開發者工具輔助說明";
 "Don't Allow" = "不允許";
@@ -77,6 +83,7 @@
 "Done · %@" = "完成 · %@";
 "Download complete" = "下載完成";
 "Download failed" = "下載失敗";
+"Downloading… %d%%" = "正在下載… %d%%";
 "Downloads" = "下載項目";
 "Drag a tab here or press ⌘D" = "將標籤頁拖到這裡或按 ⌘D";
 "Duplicate Tab" = "複製標籤頁";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "下一頁 (⌘])";
 "Forward" = "下一頁";
 "Gemini is in control" = "Gemini 正在操作";
+"GitHub didn’t answer the update check. Try again later." = "GitHub 未回應更新檢查。請稍後再試。";
 "Go to %@" = "前往 %@";
 "Headless tabs · not visible on your screen" = "無頭標籤頁 · 不會顯示在你的螢幕上";
 "Headless Tabs" = "無頭標籤頁";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "重新打開關閉的標籤頁";
 "Reopen" = "重新打開";
 "Reset" = "重置";
+"Restarting Deck…" = "正在重新啟動 Deck…";
 "Resume Agent Actions" = "恢復代理操作";
 "Resume" = "恢復";
 "Right-click the web page → Inspect Element" = "在網頁上按右鍵 → 檢閱元件";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "%@ 的憑證不受信任。你傳送到此網站的密碼或卡片資訊可能會外洩。";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "%@ 的憑證已過期或尚未生效。你傳送到此網站的密碼或卡片資訊可能會外洩。";
 "The connection timed out" = "連線逾時";
+"The download didn’t match its checksum." = "下載的檔案與檢查碼不符。";
+"The download failed. Try again later." = "下載失敗。請稍後再試。";
+"The downloaded file isn’t the expected version of Deck." = "下載的檔案不是預期版本的 Deck。";
 "The page is not responding" = "頁面沒有回應";
 "The server for %@ couldn’t be found. Check the address for typos." = "找不到 %@ 的伺服器。請檢查位址是否有拼字錯誤。";
+"The update isn’t signed with the same certificate as this copy of Deck." = "更新的簽署憑證與目前的 Deck 不同。";
 "The web page quit unexpectedly" = "網頁意外結束";
 "This connection is not encrypted. The password you enter could be exposed." = "此連線未加密。你輸入的密碼可能會外洩。";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "此 Deck 未簽署，無法驗證更新。";
 "This page" = "此頁面";
 "this page" = "此頁面";
 "This site wants to download multiple files" = "此網站想要下載多個檔案";
@@ -230,10 +244,13 @@
 "Type · %@" = "輸入 · %@";
 "Undo" = "還原";
 "Unmute" = "取消靜音";
+"Update Available" = "有可用的更新項目";
+"Update failed" = "更新失敗";
 "Update password?" = "要更新密碼嗎？";
 "Update" = "更新";
 "Upload · %@" = "上傳 · %@";
 "Username" = "使用者名稱";
+"Version %@ is the latest." = "%@ 是最新版本。";
 "View" = "顯示方式";
 "Wait" = "等待";
 "Wake" = "喚醒";

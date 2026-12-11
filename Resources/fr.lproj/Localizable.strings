@@ -46,6 +46,7 @@
 "Can’t connect" = "Connexion impossible";
 "Can’t find this site" = "Site introuvable";
 "Changes you made may not be saved." = "Vos modifications risquent de ne pas être enregistrées.";
+"Check for Updates…" = "Rechercher des mises à jour…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "Claude Code est introuvable (~/.claude) : la skill n’a pas été installée.";
 "Claude is in control" = "Claude est aux commandes";
 "Claude skill: %@" = "Skill Claude : %@";
@@ -68,8 +69,13 @@
 "Copy Link" = "Copier le lien";
 "Copy" = "Copier";
 "Couldn't save the password to the keychain" = "Impossible d’enregistrer le mot de passe dans le trousseau";
+"Couldn’t check for updates" = "Impossible de rechercher des mises à jour";
 "Cursor is in control" = "Cursor est aux commandes";
 "Cut" = "Couper";
+"Deck %@ is available" = "Deck %@ est disponible";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck ne peut pas écrire dans %@. Téléchargez la mise à jour sur GitHub et remplacez l’app vous-même.";
+"Deck is up to date" = "Deck est à jour";
+"Deck restarts and your tabs come back" = "Deck redémarre et vos onglets reviennent";
 "Details" = "Détails";
 "Developer Tools Help" = "Aide des outils de développement";
 "Don't Allow" = "Ne pas autoriser";
@@ -77,6 +83,7 @@
 "Done · %@" = "Terminé · %@";
 "Download complete" = "Téléchargement terminé";
 "Download failed" = "Échec du téléchargement";
+"Downloading… %d%%" = "Téléchargement… %d %%";
 "Downloads" = "Téléchargements";
 "Drag a tab here or press ⌘D" = "Glissez un onglet ou appuyez sur ⌘D";
 "Duplicate Tab" = "Dupliquer l’onglet";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "Suivant (⌘])";
 "Forward" = "Suivant";
 "Gemini is in control" = "Gemini est aux commandes";
+"GitHub didn’t answer the update check. Try again later." = "GitHub n’a pas répondu à la recherche de mises à jour. Réessayez plus tard.";
 "Go to %@" = "Aller à %@";
 "Headless tabs · not visible on your screen" = "Onglets headless · invisibles à l’écran";
 "Headless Tabs" = "Onglets headless";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "Rouvrir l’onglet fermé";
 "Reopen" = "Rouvrir";
 "Reset" = "Réinitialiser";
+"Restarting Deck…" = "Redémarrage de Deck…";
 "Resume Agent Actions" = "Reprendre les actions de l’agent";
 "Resume" = "Reprendre";
 "Right-click the web page → Inspect Element" = "Clic droit sur la page → Inspecter l’élément";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "Le certificat de %@ n’est pas fiable. Les mots de passe ou données de carte envoyés à ce site pourraient être exposés.";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "Le certificat de %@ a expiré ou n’est pas encore valide. Les mots de passe ou données de carte envoyés à ce site pourraient être exposés.";
 "The connection timed out" = "Délai de connexion dépassé";
+"The download didn’t match its checksum." = "Le téléchargement ne correspond pas à sa somme de contrôle.";
+"The download failed. Try again later." = "Le téléchargement a échoué. Réessayez plus tard.";
+"The downloaded file isn’t the expected version of Deck." = "Le fichier téléchargé n’est pas la version attendue de Deck.";
 "The page is not responding" = "La page ne répond pas";
 "The server for %@ couldn’t be found. Check the address for typos." = "Le serveur de %@ est introuvable. Vérifiez qu’il n’y a pas de faute dans l’adresse.";
+"The update isn’t signed with the same certificate as this copy of Deck." = "La mise à jour n’est pas signée avec le même certificat que cette copie de Deck.";
 "The web page quit unexpectedly" = "La page web s’est fermée de manière inattendue";
 "This connection is not encrypted. The password you enter could be exposed." = "Cette connexion n’est pas chiffrée. Le mot de passe saisi pourrait être exposé.";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "Cette copie de Deck n’est pas signée : la mise à jour ne peut pas être vérifiée.";
 "This page" = "Cette page";
 "this page" = "cette page";
 "This site wants to download multiple files" = "Ce site veut télécharger plusieurs fichiers";
@@ -230,10 +244,13 @@
 "Type · %@" = "Saisie · %@";
 "Undo" = "Annuler";
 "Unmute" = "Réactiver le son";
+"Update Available" = "Mise à jour disponible";
+"Update failed" = "Échec de la mise à jour";
 "Update password?" = "Mettre à jour le mot de passe ?";
 "Update" = "Mettre à jour";
 "Upload · %@" = "Envoi · %@";
 "Username" = "Nom d’utilisateur";
+"Version %@ is the latest." = "La version %@ est la plus récente.";
 "View" = "Présentation";
 "Wait" = "Attendre";
 "Wake" = "Réveiller";

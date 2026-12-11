@@ -46,6 +46,7 @@
 "Can’t connect" = "无法连接";
 "Can’t find this site" = "找不到此网站";
 "Changes you made may not be saved." = "你所做的更改可能不会被存储。";
+"Check for Updates…" = "检查更新…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "未找到 Claude Code（~/.claude），因此未安装技能。";
 "Claude is in control" = "Claude 正在操作";
 "Claude skill: %@" = "Claude 技能：%@";
@@ -68,8 +69,13 @@
 "Copy Link" = "拷贝链接";
 "Copy" = "拷贝";
 "Couldn't save the password to the keychain" = "无法将密码存储到钥匙串";
+"Couldn’t check for updates" = "无法检查更新";
 "Cursor is in control" = "Cursor 正在操作";
 "Cut" = "剪切";
+"Deck %@ is available" = "Deck %@ 已推出";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "无法写入 %@。请从 GitHub 下载更新并手动替换应用。";
+"Deck is up to date" = "Deck 已是最新版本";
+"Deck restarts and your tabs come back" = "Deck 将重新启动，标签页会恢复";
 "Details" = "详细信息";
 "Developer Tools Help" = "开发者工具帮助";
 "Don't Allow" = "不允许";
@@ -77,6 +83,7 @@
 "Done · %@" = "完成 · %@";
 "Download complete" = "下载完成";
 "Download failed" = "下载失败";
+"Downloading… %d%%" = "正在下载… %d%%";
 "Downloads" = "下载";
 "Drag a tab here or press ⌘D" = "将标签页拖到这里或按 ⌘D";
 "Duplicate Tab" = "复制标签页";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "前进 (⌘])";
 "Forward" = "前进";
 "Gemini is in control" = "Gemini 正在操作";
+"GitHub didn’t answer the update check. Try again later." = "GitHub 未响应更新检查。请稍后再试。";
 "Go to %@" = "前往 %@";
 "Headless tabs · not visible on your screen" = "无头标签页 · 不会显示在你的屏幕上";
 "Headless Tabs" = "无头标签页";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "重新打开关闭的标签页";
 "Reopen" = "重新打开";
 "Reset" = "重置";
+"Restarting Deck…" = "正在重新启动 Deck…";
 "Resume Agent Actions" = "恢复智能体操作";
 "Resume" = "恢复";
 "Right-click the web page → Inspect Element" = "右键点按网页 → 检查元素";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "%@ 的证书不可信。你发送到此网站的密码或卡片信息可能会泄露。";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "%@ 的证书已过期或尚未生效。你发送到此网站的密码或卡片信息可能会泄露。";
 "The connection timed out" = "连接超时";
+"The download didn’t match its checksum." = "下载的文件与校验和不匹配。";
+"The download failed. Try again later." = "下载失败。请稍后再试。";
+"The downloaded file isn’t the expected version of Deck." = "下载的文件不是预期版本的 Deck。";
 "The page is not responding" = "页面未响应";
 "The server for %@ couldn’t be found. Check the address for typos." = "找不到 %@ 的服务器。请检查地址是否有拼写错误。";
+"The update isn’t signed with the same certificate as this copy of Deck." = "更新的签名证书与当前 Deck 不同。";
 "The web page quit unexpectedly" = "网页意外退出";
 "This connection is not encrypted. The password you enter could be exposed." = "此连接未加密。你输入的密码可能会泄露。";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "此 Deck 未签名，无法验证更新。";
 "This page" = "此页面";
 "this page" = "此页面";
 "This site wants to download multiple files" = "此网站想要下载多个文件";
@@ -230,10 +244,13 @@
 "Type · %@" = "输入 · %@";
 "Undo" = "撤销";
 "Unmute" = "取消静音";
+"Update Available" = "有可用更新";
+"Update failed" = "更新失败";
 "Update password?" = "要更新密码吗？";
 "Update" = "更新";
 "Upload · %@" = "上传 · %@";
 "Username" = "用户名";
+"Version %@ is the latest." = "%@ 是最新版本。";
 "View" = "显示";
 "Wait" = "等待";
 "Wake" = "唤醒";

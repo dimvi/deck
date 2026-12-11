@@ -28,6 +28,7 @@ enum MainMenu {
 
         menu("Deck", [
             NSMenuItem(title: L("About Deck"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: ""),
+            Item(L("Check for Updates…")) { Updater.shared.checkNow() },
             .separator(),
             Item(L("Set as Default Browser")) { setDefaultBrowser() },
             Item(L("Install Command Line Tool…")) { installCommandLineTool() },

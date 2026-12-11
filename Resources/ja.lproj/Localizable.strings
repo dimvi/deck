@@ -46,6 +46,7 @@
 "Can’t connect" = "接続できません";
 "Can’t find this site" = "サイトが見つかりません";
 "Changes you made may not be saved." = "変更内容が保存されない可能性があります。";
+"Check for Updates…" = "アップデートを確認…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "Claude Code(~/.claude)が見つからないため、スキルはインストールしませんでした。";
 "Claude is in control" = "Claudeが操作中";
 "Claude skill: %@" = "Claudeスキル: %@";
@@ -68,8 +69,13 @@
 "Copy Link" = "リンクをコピー";
 "Copy" = "コピー";
 "Couldn't save the password to the keychain" = "パスワードをキーチェーンに保存できませんでした";
+"Couldn’t check for updates" = "アップデートを確認できませんでした";
 "Cursor is in control" = "Cursorが操作中";
 "Cut" = "カット";
+"Deck %@ is available" = "Deck %@が利用可能です";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "%@に書き込めません。GitHubからアップデートをダウンロードして、アプリを手動で置き換えてください。";
+"Deck is up to date" = "Deckは最新です";
+"Deck restarts and your tabs come back" = "Deckが再起動し、タブはそのまま戻ります";
 "Details" = "詳細";
 "Developer Tools Help" = "開発ツールのヘルプ";
 "Don't Allow" = "許可しない";
@@ -77,6 +83,7 @@
 "Done · %@" = "完了 · %@";
 "Download complete" = "ダウンロード完了";
 "Download failed" = "ダウンロード失敗";
+"Downloading… %d%%" = "ダウンロード中… %d%%";
 "Downloads" = "ダウンロード";
 "Drag a tab here or press ⌘D" = "タブをドラッグするか⌘Dで追加";
 "Duplicate Tab" = "タブを複製";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "進む (⌘])";
 "Forward" = "進む";
 "Gemini is in control" = "Geminiが操作中";
+"GitHub didn’t answer the update check. Try again later." = "GitHubがアップデートの確認に応答しませんでした。後でもう一度お試しください。";
 "Go to %@" = "%@に移動";
 "Headless tabs · not visible on your screen" = "ヘッドレスタブ · 画面には表示されません";
 "Headless Tabs" = "ヘッドレスタブ";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "閉じたタブを再度開く";
 "Reopen" = "再度開く";
 "Reset" = "リセット";
+"Restarting Deck…" = "Deckを再起動しています…";
 "Resume Agent Actions" = "エージェントの操作を再開";
 "Resume" = "再開";
 "Right-click the web page → Inspect Element" = "Webページを右クリック → 要素の詳細を表示";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "%@の証明書は信頼できません。このサイトに送信するパスワードやカード情報が漏れるおそれがあります。";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "%@の証明書は期限切れか、まだ有効になっていません。このサイトに送信するパスワードやカード情報が漏れるおそれがあります。";
 "The connection timed out" = "接続がタイムアウトしました";
+"The download didn’t match its checksum." = "ダウンロードしたファイルがチェックサムと一致しません。";
+"The download failed. Try again later." = "ダウンロードできませんでした。後でもう一度お試しください。";
+"The downloaded file isn’t the expected version of Deck." = "ダウンロードしたファイルは想定したバージョンのDeckではありません。";
 "The page is not responding" = "ページが応答していません";
 "The server for %@ couldn’t be found. Check the address for typos." = "%@のサーバが見つかりませんでした。アドレスに入力ミスがないか確認してください。";
+"The update isn’t signed with the same certificate as this copy of Deck." = "アップデートはこのDeckと同じ証明書で署名されていません。";
 "The web page quit unexpectedly" = "Webページが予期せず終了しました";
 "This connection is not encrypted. The password you enter could be exposed." = "この接続は暗号化されていません。入力したパスワードが漏れるおそれがあります。";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "このDeckは署名されていないため、アップデートを検証できません。";
 "This page" = "このページ";
 "this page" = "このページ";
 "This site wants to download multiple files" = "このサイトが複数のファイルをダウンロードしようとしています";
@@ -230,10 +244,13 @@
 "Type · %@" = "入力 · %@";
 "Undo" = "取り消す";
 "Unmute" = "消音を解除";
+"Update Available" = "アップデートがあります";
+"Update failed" = "アップデートできませんでした";
 "Update password?" = "パスワードを更新しますか？";
 "Update" = "更新";
 "Upload · %@" = "アップロード · %@";
 "Username" = "ユーザ名";
+"Version %@ is the latest." = "バージョン%@が最新です。";
 "View" = "表示";
 "Wait" = "待つ";
 "Wake" = "スリープ解除";

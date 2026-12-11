@@ -46,6 +46,7 @@
 "Can’t connect" = "Não é possível conectar";
 "Can’t find this site" = "Site não encontrado";
 "Changes you made may not be saved." = "As alterações feitas podem não ser salvas.";
+"Check for Updates…" = "Buscar Atualizações…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "O Claude Code (~/.claude) não foi encontrado, então a skill não foi instalada.";
 "Claude is in control" = "Claude está no controle";
 "Claude skill: %@" = "Skill do Claude: %@";
@@ -68,8 +69,13 @@
 "Copy Link" = "Copiar Link";
 "Copy" = "Copiar";
 "Couldn't save the password to the keychain" = "Não foi possível salvar a senha no Chaveiro";
+"Couldn’t check for updates" = "Não foi possível buscar atualizações";
 "Cursor is in control" = "Cursor está no controle";
 "Cut" = "Recortar";
+"Deck %@ is available" = "Deck %@ está disponível";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "O Deck não pode gravar em %@. Baixe a atualização no GitHub e substitua o app manualmente.";
+"Deck is up to date" = "O Deck está atualizado";
+"Deck restarts and your tabs come back" = "O Deck reinicia e suas abas voltam";
 "Details" = "Detalhes";
 "Developer Tools Help" = "Ajuda das Ferramentas de Desenvolvedor";
 "Don't Allow" = "Não Permitir";
@@ -77,6 +83,7 @@
 "Done · %@" = "Concluído · %@";
 "Download complete" = "Download concluído";
 "Download failed" = "Falha no download";
+"Downloading… %d%%" = "Baixando… %d%%";
 "Downloads" = "Downloads";
 "Drag a tab here or press ⌘D" = "Arraste uma aba ou use ⌘D";
 "Duplicate Tab" = "Duplicar Aba";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "Avançar (⌘])";
 "Forward" = "Avançar";
 "Gemini is in control" = "Gemini está no controle";
+"GitHub didn’t answer the update check. Try again later." = "O GitHub não respondeu à busca por atualizações. Tente novamente mais tarde.";
 "Go to %@" = "Ir para %@";
 "Headless tabs · not visible on your screen" = "Abas headless · não aparecem na sua tela";
 "Headless Tabs" = "Abas Headless";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "Reabrir Aba Fechada";
 "Reopen" = "Reabrir";
 "Reset" = "Redefinir";
+"Restarting Deck…" = "Reiniciando o Deck…";
 "Resume Agent Actions" = "Retomar Agente";
 "Resume" = "Retomar";
 "Right-click the web page → Inspect Element" = "Clique com o botão direito na página → Inspecionar Elemento";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "O certificado de %@ não é confiável. Senhas ou dados de cartão que você enviar a este site podem ficar expostos.";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "O certificado de %@ expirou ou ainda não é válido. Senhas ou dados de cartão que você enviar a este site podem ficar expostos.";
 "The connection timed out" = "A conexão expirou";
+"The download didn’t match its checksum." = "O download não corresponde ao seu checksum.";
+"The download failed. Try again later." = "O download falhou. Tente novamente mais tarde.";
+"The downloaded file isn’t the expected version of Deck." = "O arquivo baixado não é a versão esperada do Deck.";
 "The page is not responding" = "A página não está respondendo";
 "The server for %@ couldn’t be found. Check the address for typos." = "O servidor de %@ não foi encontrado. Confira se o endereço está escrito certo.";
+"The update isn’t signed with the same certificate as this copy of Deck." = "A atualização não está assinada com o mesmo certificado desta cópia do Deck.";
 "The web page quit unexpectedly" = "A página fechou inesperadamente";
 "This connection is not encrypted. The password you enter could be exposed." = "Esta conexão não é criptografada. A senha que você digitar pode ficar exposta.";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "Esta cópia do Deck não está assinada, então a atualização não pode ser verificada.";
 "This page" = "Esta página";
 "this page" = "esta página";
 "This site wants to download multiple files" = "Este site quer baixar vários arquivos";
@@ -230,10 +244,13 @@
 "Type · %@" = "Digitar · %@";
 "Undo" = "Desfazer";
 "Unmute" = "Ativar Som";
+"Update Available" = "Atualização Disponível";
+"Update failed" = "Falha na atualização";
 "Update password?" = "Atualizar a senha?";
 "Update" = "Atualizar";
 "Upload · %@" = "Upload · %@";
 "Username" = "Nome de usuário";
+"Version %@ is the latest." = "A versão %@ é a mais recente.";
 "View" = "Visualizar";
 "Wait" = "Esperar";
 "Wake" = "Reativar";

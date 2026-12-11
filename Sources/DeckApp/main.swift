@@ -81,6 +81,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         server?.stop()
     }
 
+    /// Checks for a new version each time Deck comes to the front (at most once an hour, see Updater)
+    func applicationDidBecomeActive(_ notification: Notification) {
+        Updater.shared.checkIfDue()
+    }
+
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         window.makeKeyAndOrderFront(nil)
         return true

@@ -77,6 +77,13 @@ struct TopBar: View {
             AddressField()
                 .frame(maxWidth: .infinity)
                 .padding(.leading, DeckToken.s2)
+            // With the sidebar hidden, its update tile can't be seen: this opens the sidebar to show it
+            if !browser.sidebarVisible, Updater.shared.available != nil {
+                IconButton(symbol: "arrow.down.circle.fill", tint: .deck.primaryText, help: L("Update Available")) {
+                    withAnimation(DeckToken.ease.animation(DeckToken.durBase)) { browser.sidebarVisible = true }
+                }
+                .padding(.leading, DeckToken.s1)
+            }
         }
         .frame(height: DeckToken.topBarHeight)
         .background(WindowDragArea())

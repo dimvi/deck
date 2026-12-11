@@ -26,6 +26,8 @@ scripts/release.sh   # output: .build/release/Deck-<version>-macos-arm64.zip and
 
 Before releasing, rename the **Unreleased** section of `CHANGELOG.md` to the version and date; `release.sh` stops if that section is missing and writes it out as the release notes. The version comes from `CFBundleShortVersionString` in `Resources/Info.plist`. The script prints the `gh release create` command to publish the zip. Releases are signed with the local "Deck Local" certificate, not an Apple Developer ID, so they are not notarized; the README explains how users open them. Signing every release with the same certificate keeps macOS permissions across updates.
 
+Deck updates itself from the latest GitHub release (`Updater`). It looks for the assets `Deck-<version>-macos-arm64.zip` and `.zip.sha256` that `release.sh` makes, so keep those names. Before swapping the app it checks the checksum, the bundle ID and version, and that the new app is signed with the same certificate as the running one; a build signed ad hoc or with another certificate cannot update itself. Drafts and prereleases are ignored. An isolated instance (`DECK_HOME`) never checks.
+
 The app bundles the Claude skill in `Contents/Resources/skill/deck`, and **Deck → Install Command Line Tool…** links it and the CLI into place for users who did not run `scripts/install.sh`.
 
 ## Layout
@@ -38,7 +40,8 @@ Sources/
     Browser/      tabs, sleep, bookmarks, history and downloads (Browser), tab storage kinds (Models),
                   WKWebView delegates (WebController), agent page script (AgentScript),
                   site permissions, permission and login requests, keychain passwords,
-                  login-form and notification shims (PageScripts), private WebKit calls (WebKitSPI)
+                  login-form and notification shims (PageScripts), private WebKit calls (WebKitSPI),
+                  self-update from GitHub Releases (Updater)
     UI/           SwiftUI views: sidebar, address bar, page card, menus, sheets, popovers,
                   error and crash pages, toasts and indicators, off-screen host for headless tabs
     Control/      socket server and command registry; feature modules register commands and help is generated

@@ -46,6 +46,7 @@
 "Can’t connect" = "No se puede conectar";
 "Can’t find this site" = "No se encuentra este sitio";
 "Changes you made may not be saved." = "Es posible que tus cambios no se guarden.";
+"Check for Updates…" = "Buscar actualizaciones…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "No se ha encontrado Claude Code (~/.claude), así que no se ha instalado la skill.";
 "Claude is in control" = "Claude tiene el control";
 "Claude skill: %@" = "Skill de Claude: %@";
@@ -68,8 +69,13 @@
 "Copy Link" = "Copiar enlace";
 "Copy" = "Copiar";
 "Couldn't save the password to the keychain" = "No se ha podido guardar la contraseña en el llavero";
+"Couldn’t check for updates" = "No se pudo buscar actualizaciones";
 "Cursor is in control" = "Cursor tiene el control";
 "Cut" = "Cortar";
+"Deck %@ is available" = "Deck %@ está disponible";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck no puede escribir en %@. Descarga la actualización desde GitHub y reemplaza la app manualmente.";
+"Deck is up to date" = "Deck está actualizado";
+"Deck restarts and your tabs come back" = "Deck se reinicia y tus pestañas vuelven";
 "Details" = "Detalles";
 "Developer Tools Help" = "Ayuda de herramientas para desarrolladores";
 "Don't Allow" = "No permitir";
@@ -77,6 +83,7 @@
 "Done · %@" = "Listo · %@";
 "Download complete" = "Descarga completada";
 "Download failed" = "Error en la descarga";
+"Downloading… %d%%" = "Descargando… %d%%";
 "Downloads" = "Descargas";
 "Drag a tab here or press ⌘D" = "Arrastra una pestaña o pulsa ⌘D";
 "Duplicate Tab" = "Duplicar pestaña";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "Adelante (⌘])";
 "Forward" = "Adelante";
 "Gemini is in control" = "Gemini tiene el control";
+"GitHub didn’t answer the update check. Try again later." = "GitHub no respondió a la búsqueda de actualizaciones. Inténtalo más tarde.";
 "Go to %@" = "Ir a %@";
 "Headless tabs · not visible on your screen" = "Pestañas headless · no se ven en tu pantalla";
 "Headless Tabs" = "Pestañas headless";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "Reabrir pestaña cerrada";
 "Reopen" = "Reabrir";
 "Reset" = "Restablecer";
+"Restarting Deck…" = "Reiniciando Deck…";
 "Resume Agent Actions" = "Reanudar acciones del agente";
 "Resume" = "Reanudar";
 "Right-click the web page → Inspect Element" = "Clic derecho en la página → Inspeccionar elemento";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "El certificado de %@ no es de confianza. Las contraseñas o datos de tarjeta que envíes a este sitio podrían quedar expuestos.";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "El certificado de %@ ha caducado o aún no es válido. Las contraseñas o datos de tarjeta que envíes a este sitio podrían quedar expuestos.";
 "The connection timed out" = "Se ha agotado el tiempo de conexión";
+"The download didn’t match its checksum." = "La descarga no coincide con su suma de verificación.";
+"The download failed. Try again later." = "La descarga falló. Inténtalo más tarde.";
+"The downloaded file isn’t the expected version of Deck." = "El archivo descargado no es la versión esperada de Deck.";
 "The page is not responding" = "La página no responde";
 "The server for %@ couldn’t be found. Check the address for typos." = "No se encuentra el servidor de %@. Revisa que la dirección esté bien escrita.";
+"The update isn’t signed with the same certificate as this copy of Deck." = "La actualización no está firmada con el mismo certificado que esta copia de Deck.";
 "The web page quit unexpectedly" = "La página web se ha cerrado de forma inesperada";
 "This connection is not encrypted. The password you enter could be exposed." = "Esta conexión no está cifrada. La contraseña que escribas podría quedar expuesta.";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "Esta copia de Deck no está firmada, así que no se puede verificar la actualización.";
 "This page" = "Esta página";
 "this page" = "esta página";
 "This site wants to download multiple files" = "Este sitio quiere descargar varios archivos";
@@ -230,10 +244,13 @@
 "Type · %@" = "Escribir · %@";
 "Undo" = "Deshacer";
 "Unmute" = "Activar sonido";
+"Update Available" = "Actualización disponible";
+"Update failed" = "No se pudo actualizar";
 "Update password?" = "¿Actualizar la contraseña?";
 "Update" = "Actualizar";
 "Upload · %@" = "Subir · %@";
 "Username" = "Nombre de usuario";
+"Version %@ is the latest." = "La versión %@ es la más reciente.";
 "View" = "Visualización";
 "Wait" = "Esperar";
 "Wake" = "Reactivar";

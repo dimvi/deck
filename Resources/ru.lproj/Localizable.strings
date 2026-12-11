@@ -46,6 +46,7 @@
 "Can’t connect" = "Не удается подключиться";
 "Can’t find this site" = "Сайт не найден";
 "Changes you made may not be saved." = "Внесенные изменения могут не сохраниться.";
+"Check for Updates…" = "Проверить обновления…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "Claude Code (~/.claude) не найден, поэтому навык не установлен.";
 "Claude is in control" = "Управляет Claude";
 "Claude skill: %@" = "Навык Claude: %@";
@@ -68,8 +69,13 @@
 "Copy Link" = "Скопировать ссылку";
 "Copy" = "Скопировать";
 "Couldn't save the password to the keychain" = "Не удалось сохранить пароль в связку ключей";
+"Couldn’t check for updates" = "Не удалось проверить обновления";
 "Cursor is in control" = "Управляет Cursor";
 "Cut" = "Вырезать";
+"Deck %@ is available" = "Доступна версия Deck %@";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck не может записывать в %@. Скачайте обновление с GitHub и замените приложение вручную.";
+"Deck is up to date" = "Установлена последняя версия Deck";
+"Deck restarts and your tabs come back" = "Deck перезапустится, вкладки вернутся";
 "Details" = "Подробнее";
 "Developer Tools Help" = "Справка по инструментам разработчика";
 "Don't Allow" = "Не разрешать";
@@ -77,6 +83,7 @@
 "Done · %@" = "Готово · %@";
 "Download complete" = "Загрузка завершена";
 "Download failed" = "Ошибка загрузки";
+"Downloading… %d%%" = "Загрузка… %d%%";
 "Downloads" = "Загрузки";
 "Drag a tab here or press ⌘D" = "Перетащите вкладку или нажмите ⌘D";
 "Duplicate Tab" = "Дублировать вкладку";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "Вперед (⌘])";
 "Forward" = "Вперед";
 "Gemini is in control" = "Управляет Gemini";
+"GitHub didn’t answer the update check. Try again later." = "GitHub не ответил на проверку обновлений. Повторите попытку позже.";
 "Go to %@" = "Перейти на %@";
 "Headless tabs · not visible on your screen" = "Скрытые вкладки · не видны на экране";
 "Headless Tabs" = "Скрытые вкладки";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "Открыть закрытую вкладку";
 "Reopen" = "Открыть снова";
 "Reset" = "Сбросить";
+"Restarting Deck…" = "Перезапуск Deck…";
 "Resume Agent Actions" = "Возобновить агента";
 "Resume" = "Возобновить";
 "Right-click the web page → Inspect Element" = "Правый клик по странице → Проверить объект";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "Сертификату %@ нельзя доверять. Пароли и данные карт, которые вы отправляете на этот сайт, могут быть раскрыты.";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "Сертификат %@ истек или еще не действует. Пароли и данные карт, которые вы отправляете на этот сайт, могут быть раскрыты.";
 "The connection timed out" = "Время ожидания истекло";
+"The download didn’t match its checksum." = "Загруженный файл не совпадает с контрольной суммой.";
+"The download failed. Try again later." = "Не удалось загрузить. Повторите попытку позже.";
+"The downloaded file isn’t the expected version of Deck." = "Загруженный файл — не та версия Deck, которая ожидалась.";
 "The page is not responding" = "Страница не отвечает";
 "The server for %@ couldn’t be found. Check the address for typos." = "Сервер %@ не найден. Проверьте, нет ли опечаток в адресе.";
+"The update isn’t signed with the same certificate as this copy of Deck." = "Обновление подписано не тем сертификатом, что эта копия Deck.";
 "The web page quit unexpectedly" = "Веб-страница неожиданно завершилась";
 "This connection is not encrypted. The password you enter could be exposed." = "Это подключение не зашифровано. Введенный пароль может быть раскрыт.";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "Эта копия Deck не подписана, поэтому обновление нельзя проверить.";
 "This page" = "Эта страница";
 "this page" = "эта страница";
 "This site wants to download multiple files" = "Сайт хочет загрузить несколько файлов";
@@ -230,10 +244,13 @@
 "Type · %@" = "Ввод · %@";
 "Undo" = "Отменить";
 "Unmute" = "Включить звук";
+"Update Available" = "Доступно обновление";
+"Update failed" = "Не удалось обновить";
 "Update password?" = "Обновить пароль?";
 "Update" = "Обновить";
 "Upload · %@" = "Выгрузка · %@";
 "Username" = "Имя пользователя";
+"Version %@ is the latest." = "Версия %@ — последняя.";
 "View" = "Вид";
 "Wait" = "Подождать";
 "Wake" = "Разбудить";

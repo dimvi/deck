@@ -539,6 +539,7 @@ struct Footer: View {
                     for tab in browser.tabs { tab.agentActivity = nil }
                 }
             }
+            if let release = Updater.shared.available { updateTile(release) }
             HStack {
                 Text(L("Active tabs %d / %d", browser.liveCount, browser.maxLive))
                 Spacer()
@@ -560,6 +561,50 @@ struct Footer: View {
         }
         .padding(.bottom, DeckToken.s1)
         .animation(DeckToken.ease.animation(DeckToken.durBase), value: browser.isAgentBusy)
+        .animation(DeckToken.ease.animation(DeckToken.durBase), value: Updater.shared.available)
+    }
+
+    /// New version tile: Update downloads, verifies and restarts; progress and errors show in the same tile.
+    /// The button sits on its own row so the title and button text fit the sidebar in every language.
+    @ViewBuilder private func updateTile(_ release: Updater.Release) -> some View {
+        let updater = Updater.shared
+        let title = L("Deck %@ is available", release.version)
+        switch updater.phase {
+        case .idle:
+            updateCard(title: title, detail: L("Deck restarts and your tabs come back"), icon: "arrow.down.circle.fill",
+                       button: L("Update"), symbol: "arrow.down", kind: .primary) { updater.install() }
+        case .downloading(let f):
+            updateCard(title: title, detail: L("Downloading… %d%%", Int(f * 100)), spinning: true)
+        case .installing:
+            updateCard(title: title, detail: L("Restarting Deck…"), spinning: true)
+        case .failed(let message):
+            updateCard(title: L("Update failed"), detail: message, icon: "exclamationmark.circle.fill",
+                       button: L("Try Again"), symbol: "arrow.clockwise") { updater.install() }
+        }
+    }
+
+    private func updateCard(title: String, detail: String, icon: String = "", spinning: Bool = false, button: String? = nil,
+                            symbol: String = "", kind: DeckButton.Kind = .secondary, action: @escaping () -> Void = {}) -> some View {
+        VStack(alignment: .leading, spacing: DeckToken.s2) {
+            HStack(alignment: .top, spacing: DeckToken.s2_5) {
+                if spinning { Spinner(size: 18) } else { Image(systemName: icon).font(.system(size: 18)).foregroundStyle(Color.deck.primaryText) }
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).deckText(DeckType.body, weight: 600).foregroundStyle(Color.deck.textPrimary).lineLimit(2)
+                    Text(detail).deckText(DeckType.small).foregroundStyle(Color.deck.textSecondary).lineLimit(3)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            if let button {
+                Button(action: action) {
+                    HStack(spacing: 5) { Image(systemName: symbol).font(.system(size: 9, weight: .semibold)); Text(button) }
+                        .frame(maxWidth: .infinity)
+                }.buttonStyle(DeckButton(kind: kind, height: DeckToken.btnHeightSm))
+            }
+        }
+        .padding(DeckToken.s2_5)
+        .background(RoundedRectangle(cornerRadius: DeckToken.rMd, style: .continuous).fill(Color.deck.bgHighlight))
+        .transition(.opacity.combined(with: .move(edge: .bottom)))
     }
 
     /// Tile title naming the agent in control. One key per known agent so translations can inflect the name.

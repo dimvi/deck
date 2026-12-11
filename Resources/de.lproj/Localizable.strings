@@ -46,6 +46,7 @@
 "Can’t connect" = "Keine Verbindung möglich";
 "Can’t find this site" = "Website nicht gefunden";
 "Changes you made may not be saved." = "Deine Änderungen werden eventuell nicht gesichert.";
+"Check for Updates…" = "Nach Updates suchen …";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "Claude Code (~/.claude) wurde nicht gefunden, daher wurde der Skill nicht installiert.";
 "Claude is in control" = "Claude steuert gerade";
 "Claude skill: %@" = "Claude-Skill: %@";
@@ -68,8 +69,13 @@
 "Copy Link" = "Link kopieren";
 "Copy" = "Kopieren";
 "Couldn't save the password to the keychain" = "Passwort konnte nicht im Schlüsselbund gesichert werden";
+"Couldn’t check for updates" = "Nach Updates suchen fehlgeschlagen";
 "Cursor is in control" = "Cursor steuert gerade";
 "Cut" = "Ausschneiden";
+"Deck %@ is available" = "Deck %@ ist verfügbar";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck kann nicht in %@ schreiben. Lade das Update von GitHub und ersetze die App selbst.";
+"Deck is up to date" = "Deck ist auf dem neuesten Stand";
+"Deck restarts and your tabs come back" = "Deck startet neu und deine Tabs kommen zurück";
 "Details" = "Details";
 "Developer Tools Help" = "Hilfe zu Entwicklertools";
 "Don't Allow" = "Nicht erlauben";
@@ -77,6 +83,7 @@
 "Done · %@" = "Fertig · %@";
 "Download complete" = "Download abgeschlossen";
 "Download failed" = "Download fehlgeschlagen";
+"Downloading… %d%%" = "Wird geladen … %d %%";
 "Downloads" = "Downloads";
 "Drag a tab here or press ⌘D" = "Tab hierher ziehen oder ⌘D drücken";
 "Duplicate Tab" = "Tab duplizieren";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "Vorwärts (⌘])";
 "Forward" = "Vorwärts";
 "Gemini is in control" = "Gemini steuert gerade";
+"GitHub didn’t answer the update check. Try again later." = "GitHub hat auf die Update-Prüfung nicht geantwortet. Versuche es später erneut.";
 "Go to %@" = "Weiter zu %@";
 "Headless tabs · not visible on your screen" = "Headless-Tabs · auf deinem Bildschirm unsichtbar";
 "Headless Tabs" = "Headless-Tabs";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "Geschlossenen Tab wieder öffnen";
 "Reopen" = "Wieder öffnen";
 "Reset" = "Zurücksetzen";
+"Restarting Deck…" = "Deck wird neu gestartet …";
 "Resume Agent Actions" = "Agent fortsetzen";
 "Resume" = "Fortsetzen";
 "Right-click the web page → Inspect Element" = "Rechtsklick auf die Webseite → Element-Informationen";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "Dem Zertifikat von %@ kann nicht vertraut werden. Passwörter oder Kartendaten, die du an diese Website sendest, könnten offengelegt werden.";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "Das Zertifikat von %@ ist abgelaufen oder noch nicht gültig. Passwörter oder Kartendaten, die du an diese Website sendest, könnten offengelegt werden.";
 "The connection timed out" = "Zeitüberschreitung der Verbindung";
+"The download didn’t match its checksum." = "Der Download stimmt nicht mit seiner Prüfsumme überein.";
+"The download failed. Try again later." = "Der Download ist fehlgeschlagen. Versuche es später erneut.";
+"The downloaded file isn’t the expected version of Deck." = "Die geladene Datei ist nicht die erwartete Version von Deck.";
 "The page is not responding" = "Die Seite reagiert nicht";
 "The server for %@ couldn’t be found. Check the address for typos." = "Der Server von %@ wurde nicht gefunden. Prüfe die Adresse auf Tippfehler.";
+"The update isn’t signed with the same certificate as this copy of Deck." = "Das Update ist nicht mit demselben Zertifikat signiert wie diese Kopie von Deck.";
 "The web page quit unexpectedly" = "Die Webseite wurde unerwartet beendet";
 "This connection is not encrypted. The password you enter could be exposed." = "Diese Verbindung ist nicht verschlüsselt. Dein Passwort könnte offengelegt werden.";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "Diese Kopie von Deck ist nicht signiert, daher kann das Update nicht geprüft werden.";
 "This page" = "Diese Seite";
 "this page" = "diese Seite";
 "This site wants to download multiple files" = "Diese Website möchte mehrere Dateien laden";
@@ -230,10 +244,13 @@
 "Type · %@" = "Eingabe · %@";
 "Undo" = "Widerrufen";
 "Unmute" = "Ton an";
+"Update Available" = "Update verfügbar";
+"Update failed" = "Update fehlgeschlagen";
 "Update password?" = "Passwort aktualisieren?";
 "Update" = "Aktualisieren";
 "Upload · %@" = "Upload · %@";
 "Username" = "Benutzername";
+"Version %@ is the latest." = "Version %@ ist die neueste.";
 "View" = "Darstellung";
 "Wait" = "Warten";
 "Wake" = "Aufwecken";

@@ -46,6 +46,7 @@
 "Can’t connect" = "연결할 수 없습니다";
 "Can’t find this site" = "사이트를 찾을 수 없습니다";
 "Changes you made may not be saved." = "작성 중인 내용이 저장되지 않았을 수 있습니다.";
+"Check for Updates…" = "업데이트 확인…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "Claude Code(~/.claude)가 없어 스킬은 설치하지 않았습니다.";
 "Claude is in control" = "Claude가 조작 중";
 "Claude skill: %@" = "Claude 스킬: %@";
@@ -68,8 +69,13 @@
 "Copy Link" = "링크 복사";
 "Copy" = "복사하기";
 "Couldn't save the password to the keychain" = "비밀번호를 키체인에 저장하지 못했습니다";
+"Couldn’t check for updates" = "업데이트를 확인하지 못했습니다";
 "Cursor is in control" = "Cursor가 조작 중";
 "Cut" = "오려두기";
+"Deck %@ is available" = "Deck %@ 버전이 나왔습니다";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "%@에 쓸 수 없습니다. GitHub에서 업데이트를 받아 직접 앱을 교체하세요.";
+"Deck is up to date" = "Deck이 최신 버전입니다";
+"Deck restarts and your tabs come back" = "Deck이 다시 시작되고 탭은 그대로 돌아옵니다";
 "Details" = "세부 정보";
 "Developer Tools Help" = "개발자 도구 안내";
 "Don't Allow" = "허용 안 함";
@@ -77,6 +83,7 @@
 "Done · %@" = "완료 · %@";
 "Download complete" = "다운로드 완료";
 "Download failed" = "다운로드 실패";
+"Downloading… %d%%" = "다운로드 중… %d%%";
 "Downloads" = "다운로드";
 "Drag a tab here or press ⌘D" = "탭을 끌어 놓거나 ⌘D로 추가";
 "Duplicate Tab" = "탭 복제";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "앞으로 (⌘])";
 "Forward" = "앞으로";
 "Gemini is in control" = "Gemini가 조작 중";
+"GitHub didn’t answer the update check. Try again later." = "GitHub이 업데이트 확인에 응답하지 않았습니다. 나중에 다시 시도하세요.";
 "Go to %@" = "%@으로(로) 이동";
 "Headless tabs · not visible on your screen" = "헤드리스 탭 · 사용자 화면에 보이지 않음";
 "Headless Tabs" = "헤드리스 탭";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "닫은 탭 다시 열기";
 "Reopen" = "다시 열기";
 "Reset" = "재설정";
+"Restarting Deck…" = "Deck을 다시 시작하는 중…";
 "Resume Agent Actions" = "LLM 조작 재개";
 "Resume" = "재개";
 "Right-click the web page → Inspect Element" = "웹페이지에서 우클릭 → 요소 검사";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "%@의 인증서를 신뢰할 수 없습니다. 이 사이트로 보내는 비밀번호나 카드 정보가 노출될 수 있습니다.";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "%@의 인증서가 만료되었거나 아직 유효하지 않습니다. 이 사이트로 보내는 비밀번호나 카드 정보가 노출될 수 있습니다.";
 "The connection timed out" = "응답 시간이 초과되었습니다";
+"The download didn’t match its checksum." = "받은 파일이 체크섬과 일치하지 않습니다.";
+"The download failed. Try again later." = "다운로드하지 못했습니다. 나중에 다시 시도하세요.";
+"The downloaded file isn’t the expected version of Deck." = "받은 파일이 예상한 버전의 Deck이 아닙니다.";
 "The page is not responding" = "페이지가 응답하지 않습니다";
 "The server for %@ couldn’t be found. Check the address for typos." = "%@의 서버를 찾지 못했습니다. 주소에 오타가 없는지 확인하세요.";
+"The update isn’t signed with the same certificate as this copy of Deck." = "업데이트가 지금 Deck과 같은 인증서로 서명되지 않았습니다.";
 "The web page quit unexpectedly" = "웹페이지가 비정상적으로 종료되었습니다";
 "This connection is not encrypted. The password you enter could be exposed." = "암호화되지 않은 연결입니다. 입력한 비밀번호가 노출될 수 있습니다.";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "이 Deck은 서명되지 않아서 업데이트를 검증할 수 없습니다.";
 "This page" = "이 페이지";
 "this page" = "이 페이지";
 "This site wants to download multiple files" = "이 사이트가 파일 여러 개를 다운로드하려고 합니다";
@@ -230,10 +244,13 @@
 "Type · %@" = "입력 · %@";
 "Undo" = "실행 취소";
 "Unmute" = "소리 켜기";
+"Update Available" = "업데이트 있음";
+"Update failed" = "업데이트하지 못했습니다";
 "Update password?" = "비밀번호를 업데이트할까요?";
 "Update" = "업데이트";
 "Upload · %@" = "업로드 · %@";
 "Username" = "아이디";
+"Version %@ is the latest." = "%@ 버전이 최신 버전입니다.";
 "View" = "보기";
 "Wait" = "기다리기";
 "Wake" = "깨우기";

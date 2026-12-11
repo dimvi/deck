@@ -46,6 +46,7 @@
 "Can’t connect" = "Impossibile connettersi";
 "Can’t find this site" = "Impossibile trovare il sito";
 "Changes you made may not be saved." = "Le modifiche potrebbero non essere salvate.";
+"Check for Updates…" = "Verifica aggiornamenti…";
 "Claude Code was not found (~/.claude), so the skill was not installed." = "Claude Code non trovato (~/.claude), quindi la skill non è stata installata.";
 "Claude is in control" = "Claude ha il controllo";
 "Claude skill: %@" = "Skill di Claude: %@";
@@ -68,8 +69,13 @@
 "Copy Link" = "Copia link";
 "Copy" = "Copia";
 "Couldn't save the password to the keychain" = "Impossibile salvare la password nel portachiavi";
+"Couldn’t check for updates" = "Impossibile verificare gli aggiornamenti";
 "Cursor is in control" = "Cursor ha il controllo";
 "Cut" = "Taglia";
+"Deck %@ is available" = "Deck %@ è disponibile";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck non può scrivere in %@. Scarica l’aggiornamento da GitHub e sostituisci l’app manualmente.";
+"Deck is up to date" = "Deck è aggiornato";
+"Deck restarts and your tabs come back" = "Deck si riavvia e i tuoi pannelli tornano";
 "Details" = "Dettagli";
 "Developer Tools Help" = "Aiuto strumenti per sviluppatori";
 "Don't Allow" = "Non consentire";
@@ -77,6 +83,7 @@
 "Done · %@" = "Completato · %@";
 "Download complete" = "Download completato";
 "Download failed" = "Download non riuscito";
+"Downloading… %d%%" = "Download… %d%%";
 "Downloads" = "Download";
 "Drag a tab here or press ⌘D" = "Trascina un pannello o premi ⌘D";
 "Duplicate Tab" = "Duplica pannello";
@@ -90,6 +97,7 @@
 "Forward (⌘])" = "Avanti (⌘])";
 "Forward" = "Avanti";
 "Gemini is in control" = "Gemini ha il controllo";
+"GitHub didn’t answer the update check. Try again later." = "GitHub non ha risposto alla verifica degli aggiornamenti. Riprova più tardi.";
 "Go to %@" = "Vai a %@";
 "Headless tabs · not visible on your screen" = "Pannelli headless · non visibili sullo schermo";
 "Headless Tabs" = "Pannelli headless";
@@ -176,6 +184,7 @@
 "Reopen Closed Tab" = "Riapri pannello chiuso";
 "Reopen" = "Riapri";
 "Reset" = "Reimposta";
+"Restarting Deck…" = "Riavvio di Deck…";
 "Resume Agent Actions" = "Riprendi azioni dell’agente";
 "Resume" = "Riprendi";
 "Right-click the web page → Inspect Element" = "Clic destro sulla pagina → Ispeziona elemento";
@@ -212,10 +221,15 @@
 "The certificate for %@ can’t be trusted. Passwords or card details you send to this site could be exposed." = "Il certificato di %@ non è affidabile. Password o dati della carta che invii a questo sito potrebbero essere esposti.";
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "Il certificato di %@ è scaduto o non è ancora valido. Password o dati della carta che invii a questo sito potrebbero essere esposti.";
 "The connection timed out" = "Tempo di connessione scaduto";
+"The download didn’t match its checksum." = "Il download non corrisponde al suo checksum.";
+"The download failed. Try again later." = "Download non riuscito. Riprova più tardi.";
+"The downloaded file isn’t the expected version of Deck." = "Il file scaricato non è la versione prevista di Deck.";
 "The page is not responding" = "La pagina non risponde";
 "The server for %@ couldn’t be found. Check the address for typos." = "Impossibile trovare il server di %@. Controlla che l’indirizzo sia scritto bene.";
+"The update isn’t signed with the same certificate as this copy of Deck." = "L’aggiornamento non è firmato con lo stesso certificato di questa copia di Deck.";
 "The web page quit unexpectedly" = "La pagina web si è chiusa inaspettatamente";
 "This connection is not encrypted. The password you enter could be exposed." = "Questa connessione non è cifrata. La password che inserisci potrebbe essere esposta.";
+"This copy of Deck isn’t signed, so the update can’t be verified." = "Questa copia di Deck non è firmata, quindi l’aggiornamento non può essere verificato.";
 "This page" = "Questa pagina";
 "this page" = "questa pagina";
 "This site wants to download multiple files" = "Questo sito vuole scaricare più file";
@@ -230,10 +244,13 @@
 "Type · %@" = "Digitazione · %@";
 "Undo" = "Annulla";
 "Unmute" = "Attiva audio";
+"Update Available" = "Aggiornamento disponibile";
+"Update failed" = "Aggiornamento non riuscito";
 "Update password?" = "Aggiornare la password?";
 "Update" = "Aggiorna";
 "Upload · %@" = "Caricamento · %@";
 "Username" = "Nome utente";
+"Version %@ is the latest." = "La versione %@ è la più recente.";
 "View" = "Vista";
 "Wait" = "Attendi";
 "Wake" = "Riattiva";
