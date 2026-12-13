@@ -75,7 +75,7 @@
 "Deck %@ is available" = "Deck %@ è disponibile";
 "Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck non può scrivere in %@. Scarica l’aggiornamento da GitHub e sostituisci l’app manualmente.";
 "Deck is up to date" = "Deck è aggiornato";
-"Deck restarts and your tabs come back" = "Deck si riavvia e i tuoi pannelli tornano";
+"Deck restarts and your tabs come back" = "Deck verrà riavviato e ripristinerà i tuoi pannelli";
 "Details" = "Dettagli";
 "Developer Tools Help" = "Aiuto strumenti per sviluppatori";
 "Don't Allow" = "Non consentire";
@@ -209,7 +209,7 @@
 "Sleep" = "Sospendi";
 "Stay" = "Resta";
 "Stop Agent Actions" = "Interrompi azioni dell’agente";
-"Stop showing dialogs from this page" = "Non mostrare altri dialoghi da questa pagina";
+"Stop showing dialogs from this page" = "Non mostrare altre finestre di dialogo di questa pagina";
 "Stop" = "Interrompi";
 "Tab %d" = "Pannello %d";
 "Tab Above" = "Pannello sopra";
@@ -286,7 +286,7 @@
 "Sleep tabs after" = "Sospendi pannelli dopo";
 "System (%@)" = "Sistema (%@)";
 "Tabs you aren’t viewing sleep to free memory" = "I pannelli non visualizzati vengono sospesi per liberare memoria";
-"The deck command and Claude skill that agents use" = "Il comando deck e la skill Claude usati dagli agenti";
+"The deck command and Claude skill that agents use" = "Il comando deck e la skill di Claude usati dagli agenti";
 "Time without a command before they close" = "Tempo senza comandi prima della chiusura";
 "Used when you type a search in the address bar" = "Usato quando scrivi una ricerca nella barra degli indirizzi";
 "Connected to the tab you’re viewing" = "Collegato al pannello visualizzato";
@@ -297,9 +297,9 @@
 "Shared" = "Condiviso";
 "Sleep All Other Tabs" = "Sospendi tutti gli altri pannelli";
 "Sleeping soon" = "Sospensione a breve";
-"Sleeps in %d s" = "Sospeso tra %d s";
+"Sleeps in %d s" = "Sospensione tra %d s";
 "Used by an agent" = "In uso da un agente";
 "Uses the same memory as the tab above" = "Usa la stessa memoria del pannello sopra";
 "Using the camera or microphone" = "Usa la fotocamera o il microfono";
 "Viewing" = "Visualizzato";
-"Sleeps in %d min" = "Sospeso tra %d min";
+"Sleeps in %d min" = "Sospensione tra %d min";

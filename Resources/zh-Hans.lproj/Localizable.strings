@@ -73,9 +73,9 @@
 "Cursor is in control" = "Cursor 正在操作";
 "Cut" = "剪切";
 "Deck %@ is available" = "Deck %@ 已推出";
-"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "无法写入 %@。请从 GitHub 下载更新并手动替换应用。";
+"Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "无法写入 %@。请从 GitHub 下载更新并手动替换 App。";
 "Deck is up to date" = "Deck 已是最新版本";
-"Deck restarts and your tabs come back" = "Deck 将重新启动，标签页会恢复";
+"Deck restarts and your tabs come back" = "Deck 将重新启动并恢复标签页";
 "Details" = "详细信息";
 "Developer Tools Help" = "开发者工具帮助";
 "Don't Allow" = "不允许";
@@ -105,7 +105,7 @@
 "Hide" = "隐藏";
 "History" = "历史记录";
 "If you allow it, notifications from this site appear in macOS Notification Center." = "如果允许，此网站的通知会显示在 macOS 通知中心。";
-"If you allow it, this site can hear your microphone." = "如果允许，此网站可以听到你的麦克风。";
+"If you allow it, this site can hear your microphone." = "如果允许，此网站可以听到麦克风收录的声音。";
 "If you allow it, this site can see your camera video." = "如果允许，此网站可以看到你的摄像头画面。";
 "If you allow it, this site can see your Mac's current location." = "如果允许，此网站可以获取你的 Mac 的当前位置。";
 "If you allow it, your video and voice will be shared in the call." = "如果允许，你的视频和声音会在通话中共享。";
@@ -290,9 +290,9 @@
 "Time without a command before they close" = "最后一条命令后经过此时间即关闭";
 "Used when you type a search in the address bar" = "在地址栏输入搜索内容时使用";
 "Connected to the tab you’re viewing" = "与正在查看的标签页关联";
-"Deck app" = "Deck 应用";
+"Deck app" = "Deck App";
 "Frees about %@" = "约释放 %@";
-"Loading" = "正在加载";
+"Loading" = "正在载入";
 "Playing audio" = "正在播放声音";
 "Shared" = "共用";
 "Sleep All Other Tabs" = "让其他标签页全部休眠";

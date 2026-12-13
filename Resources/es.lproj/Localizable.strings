@@ -69,13 +69,13 @@
 "Copy Link" = "Copiar enlace";
 "Copy" = "Copiar";
 "Couldn't save the password to the keychain" = "No se ha podido guardar la contraseña en el llavero";
-"Couldn’t check for updates" = "No se pudo buscar actualizaciones";
+"Couldn’t check for updates" = "No se han podido buscar actualizaciones";
 "Cursor is in control" = "Cursor tiene el control";
 "Cut" = "Cortar";
 "Deck %@ is available" = "Deck %@ está disponible";
 "Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck no puede escribir en %@. Descarga la actualización desde GitHub y reemplaza la app manualmente.";
 "Deck is up to date" = "Deck está actualizado";
-"Deck restarts and your tabs come back" = "Deck se reinicia y tus pestañas vuelven";
+"Deck restarts and your tabs come back" = "Deck se reiniciará y restaurará tus pestañas";
 "Details" = "Detalles";
 "Developer Tools Help" = "Ayuda de herramientas para desarrolladores";
 "Don't Allow" = "No permitir";
@@ -97,7 +97,7 @@
 "Forward (⌘])" = "Adelante (⌘])";
 "Forward" = "Adelante";
 "Gemini is in control" = "Gemini tiene el control";
-"GitHub didn’t answer the update check. Try again later." = "GitHub no respondió a la búsqueda de actualizaciones. Inténtalo más tarde.";
+"GitHub didn’t answer the update check. Try again later." = "GitHub no ha respondido a la búsqueda de actualizaciones. Inténtalo más tarde.";
 "Go to %@" = "Ir a %@";
 "Headless tabs · not visible on your screen" = "Pestañas headless · no se ven en tu pantalla";
 "Headless Tabs" = "Pestañas headless";
@@ -222,7 +222,7 @@
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "El certificado de %@ ha caducado o aún no es válido. Las contraseñas o datos de tarjeta que envíes a este sitio podrían quedar expuestos.";
 "The connection timed out" = "Se ha agotado el tiempo de conexión";
 "The download didn’t match its checksum." = "La descarga no coincide con su suma de verificación.";
-"The download failed. Try again later." = "La descarga falló. Inténtalo más tarde.";
+"The download failed. Try again later." = "La descarga ha fallado. Inténtalo más tarde.";
 "The downloaded file isn’t the expected version of Deck." = "El archivo descargado no es la versión esperada de Deck.";
 "The page is not responding" = "La página no responde";
 "The server for %@ couldn’t be found. Check the address for typos." = "No se encuentra el servidor de %@. Revisa que la dirección esté bien escrita.";
@@ -245,7 +245,7 @@
 "Undo" = "Deshacer";
 "Unmute" = "Activar sonido";
 "Update Available" = "Actualización disponible";
-"Update failed" = "No se pudo actualizar";
+"Update failed" = "No se ha podido actualizar";
 "Update password?" = "¿Actualizar la contraseña?";
 "Update" = "Actualizar";
 "Upload · %@" = "Subir · %@";

@@ -75,7 +75,7 @@
 "Deck %@ is available" = "Deck %@ 已推出";
 "Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "無法寫入 %@。請從 GitHub 下載更新並手動替換 App。";
 "Deck is up to date" = "Deck 已是最新版本";
-"Deck restarts and your tabs come back" = "Deck 將重新啟動，標籤頁會恢復";
+"Deck restarts and your tabs come back" = "Deck 會重新啟動並還原標籤頁";
 "Details" = "詳細資訊";
 "Developer Tools Help" = "開發者工具輔助說明";
 "Don't Allow" = "不允許";
@@ -105,7 +105,7 @@
 "Hide" = "隱藏";
 "History" = "瀏覽記錄";
 "If you allow it, notifications from this site appear in macOS Notification Center." = "如果允許，此網站的通知會顯示在 macOS 通知中心。";
-"If you allow it, this site can hear your microphone." = "如果允許，此網站可以聽到你的麥克風。";
+"If you allow it, this site can hear your microphone." = "如果允許，此網站可以聽到麥克風收錄的聲音。";
 "If you allow it, this site can see your camera video." = "如果允許，此網站可以看到你的相機畫面。";
 "If you allow it, this site can see your Mac's current location." = "如果允許，此網站可以取得你 Mac 的目前位置。";
 "If you allow it, your video and voice will be shared in the call." = "如果允許，你的影像和聲音會在通話中分享。";
@@ -198,7 +198,7 @@
 "Select All" = "全選";
 "Select · %@" = "選擇 · %@";
 "Set as Default Browser" = "設為預設瀏覽器";
-"Shared login" = "共享登入";
+"Shared login" = "共用登入";
 "Show in Finder" = "在 Finder 中顯示";
 "Show" = "顯示";
 "Sidebar (⌘S)" = "側邊欄 (⌘S)";
@@ -265,7 +265,7 @@
 "Zoom" = "縮放";
 "About" = "關於";
 "Active tab limit" = "使用中的標籤頁上限";
-"Agents" = "代理程式";
+"Agents" = "代理";
 "Applies after Deck reopens" = "重新打開 Deck 後生效";
 "Close headless tabs after" = "自動關閉無頭標籤頁";
 "Command line tool" = "命令列工具";
@@ -286,8 +286,8 @@
 "Sleep tabs after" = "標籤頁休眠等待時間";
 "System (%@)" = "系統語言 (%@)";
 "Tabs you aren’t viewing sleep to free memory" = "讓未檢視的標籤頁休眠以釋放記憶體";
-"The deck command and Claude skill that agents use" = "代理程式使用的 deck 命令和 Claude 技能";
-"Time without a command before they close" = "最後一個命令後經過此時間即關閉";
+"The deck command and Claude skill that agents use" = "代理使用的 deck 指令和 Claude 技能";
+"Time without a command before they close" = "最後一個指令後經過此時間即關閉";
 "Used when you type a search in the address bar" = "在網址列輸入搜尋內容時使用";
 "Connected to the tab you’re viewing" = "與正在檢視的標籤頁連動";
 "Deck app" = "Deck App";
@@ -298,7 +298,7 @@
 "Sleep All Other Tabs" = "讓其他標籤頁全部休眠";
 "Sleeping soon" = "即將休眠";
 "Sleeps in %d s" = "%d 秒後休眠";
-"Used by an agent" = "代理程式使用中";
+"Used by an agent" = "代理使用中";
 "Uses the same memory as the tab above" = "與上方標籤頁共用記憶體";
 "Using the camera or microphone" = "正在使用相機或麥克風";
 "Viewing" = "正在檢視";

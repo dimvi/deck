@@ -75,7 +75,7 @@
 "Deck %@ is available" = "Deck %@ est disponible";
 "Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck ne peut pas écrire dans %@. Téléchargez la mise à jour sur GitHub et remplacez l’app vous-même.";
 "Deck is up to date" = "Deck est à jour";
-"Deck restarts and your tabs come back" = "Deck redémarre et vos onglets reviennent";
+"Deck restarts and your tabs come back" = "Deck redémarrera et rouvrira vos onglets";
 "Details" = "Détails";
 "Developer Tools Help" = "Aide des outils de développement";
 "Don't Allow" = "Ne pas autoriser";
@@ -286,7 +286,7 @@
 "Sleep tabs after" = "Mettre les onglets en veille après";
 "System (%@)" = "Système (%@)";
 "Tabs you aren’t viewing sleep to free memory" = "Les onglets non affichés se mettent en veille pour libérer la mémoire";
-"The deck command and Claude skill that agents use" = "La commande deck et le skill Claude utilisés par les agents";
+"The deck command and Claude skill that agents use" = "La commande deck et la skill Claude utilisées par les agents";
 "Time without a command before they close" = "Durée sans commande avant leur fermeture";
 "Used when you type a search in the address bar" = "Utilisé pour les recherches saisies dans la barre d’adresse";
 "Connected to the tab you’re viewing" = "Lié à l’onglet affiché";

@@ -75,7 +75,7 @@
 "Deck %@ is available" = "Deck %@ está disponível";
 "Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "O Deck não pode gravar em %@. Baixe a atualização no GitHub e substitua o app manualmente.";
 "Deck is up to date" = "O Deck está atualizado";
-"Deck restarts and your tabs come back" = "O Deck reinicia e suas abas voltam";
+"Deck restarts and your tabs come back" = "O Deck será reiniciado e restaurará suas abas";
 "Details" = "Detalhes";
 "Developer Tools Help" = "Ajuda das Ferramentas de Desenvolvedor";
 "Don't Allow" = "Não Permitir";
@@ -97,7 +97,7 @@
 "Forward (⌘])" = "Avançar (⌘])";
 "Forward" = "Avançar";
 "Gemini is in control" = "Gemini está no controle";
-"GitHub didn’t answer the update check. Try again later." = "O GitHub não respondeu à busca por atualizações. Tente novamente mais tarde.";
+"GitHub didn’t answer the update check. Try again later." = "O GitHub não respondeu à busca por atualizações. Tente de novo mais tarde.";
 "Go to %@" = "Ir para %@";
 "Headless tabs · not visible on your screen" = "Abas headless · não aparecem na sua tela";
 "Headless Tabs" = "Abas Headless";
@@ -222,7 +222,7 @@
 "The certificate for %@ has expired or isn’t valid yet. Passwords or card details you send to this site could be exposed." = "O certificado de %@ expirou ou ainda não é válido. Senhas ou dados de cartão que você enviar a este site podem ficar expostos.";
 "The connection timed out" = "A conexão expirou";
 "The download didn’t match its checksum." = "O download não corresponde ao seu checksum.";
-"The download failed. Try again later." = "O download falhou. Tente novamente mais tarde.";
+"The download failed. Try again later." = "O download falhou. Tente de novo mais tarde.";
 "The downloaded file isn’t the expected version of Deck." = "O arquivo baixado não é a versão esperada do Deck.";
 "The page is not responding" = "A página não está respondendo";
 "The server for %@ couldn’t be found. Check the address for typos." = "O servidor de %@ não foi encontrado. Confira se o endereço está escrito certo.";
@@ -279,7 +279,7 @@
 "Make Default" = "Tornar padrão";
 "Memory %@" = "Memória %@";
 "Opens links from other apps in Deck" = "Abre no Deck os links de outros apps";
-"Search engine" = "Buscador";
+"Search engine" = "Mecanismo de busca";
 "Settings (⌘,)" = "Ajustes (⌘,)";
 "Settings" = "Ajustes";
 "Settings…" = "Ajustes…";
@@ -295,11 +295,11 @@
 "Loading" = "Carregando";
 "Playing audio" = "Reproduzindo áudio";
 "Shared" = "Compartilhada";
-"Sleep All Other Tabs" = "Suspender todas as outras abas";
+"Sleep All Other Tabs" = "Suspender Todas as Outras Abas";
 "Sleeping soon" = "Será suspensa em breve";
-"Sleeps in %d s" = "Suspende em %d s";
+"Sleeps in %d s" = "Será suspensa em %d s";
 "Used by an agent" = "Em uso por um agente";
 "Uses the same memory as the tab above" = "Usa a mesma memória da aba acima";
 "Using the camera or microphone" = "Usando a câmera ou o microfone";
 "Viewing" = "Em exibição";
-"Sleeps in %d min" = "Suspende em %d min";
+"Sleeps in %d min" = "Será suspensa em %d min";

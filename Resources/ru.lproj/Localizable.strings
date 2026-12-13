@@ -75,7 +75,7 @@
 "Deck %@ is available" = "Доступна версия Deck %@";
 "Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "Deck не может записывать в %@. Скачайте обновление с GitHub и замените приложение вручную.";
 "Deck is up to date" = "Установлена последняя версия Deck";
-"Deck restarts and your tabs come back" = "Deck перезапустится, вкладки вернутся";
+"Deck restarts and your tabs come back" = "Deck перезапустится и восстановит вкладки";
 "Details" = "Подробнее";
 "Developer Tools Help" = "Справка по инструментам разработчика";
 "Don't Allow" = "Не разрешать";
@@ -108,7 +108,7 @@
 "If you allow it, this site can hear your microphone." = "Если разрешить, сайт будет слышать ваш микрофон.";
 "If you allow it, this site can see your camera video." = "Если разрешить, сайт будет видеть изображение с вашей камеры.";
 "If you allow it, this site can see your Mac's current location." = "Если разрешить, сайт сможет узнать текущую геопозицию вашего Mac.";
-"If you allow it, your video and voice will be shared in the call." = "Если разрешить, ваше видео и голос будут переданы в звонок.";
+"If you allow it, your video and voice will be shared in the call." = "Если разрешить, ваше видео и голос будут передаваться участникам звонка.";
 "If you continue, macOS will ask you to choose a screen or window to share." = "Если продолжить, macOS попросит выбрать экран или окно для показа.";
 "If you reload, any unsaved work on this page will be lost." = "При перезагрузке все несохраненное на этой странице будет потеряно.";
 "In use" = "Используется";
@@ -136,7 +136,7 @@
 "New Private Tab (⇧⌘N)" = "Новая частная вкладка (⇧⌘N)";
 "New Private Tab" = "Новая частная вкладка";
 "New Tab" = "Новая вкладка";
-"Next (↩)" = "Далее (↩)";
+"Next (↩)" = "Следующее (↩)";
 "Next file: %@" = "Следующий файл: %@";
 "Next Tab" = "Следующая вкладка";
 "No app can open this address" = "Нет приложения, которое может открыть этот адрес";
@@ -162,7 +162,7 @@
 "Pop-ups" = "Всплывающие окна";
 "Popup" = "Всплывающее окно";
 "Press %@ to exit full screen" = "Нажмите %@, чтобы выйти из полноэкранного режима";
-"Previous (⇧↩)" = "Назад (⇧↩)";
+"Previous (⇧↩)" = "Предыдущее (⇧↩)";
 "Previous Tab" = "Предыдущая вкладка";
 "Private Tab · Cookies and history aren’t saved" = "Частная вкладка · cookie и история не сохраняются";
 "Private tab · no history is kept" = "Частная вкладка · без истории";
@@ -234,7 +234,7 @@
 "this page" = "эта страница";
 "This site wants to download multiple files" = "Сайт хочет загрузить несколько файлов";
 "This site wants to send notifications" = "Сайт хочет отправлять уведомления";
-"This site wants to share your screen" = "Сайт хочет показать ваш экран";
+"This site wants to share your screen" = "Сайт хочет получить доступ к вашему экрану";
 "This site wants to use your camera and microphone" = "Сайт хочет использовать камеру и микрофон";
 "This site wants to use your camera" = "Сайт хочет использовать камеру";
 "This site wants to use your location" = "Сайт хочет узнать вашу геопозицию";
@@ -267,7 +267,7 @@
 "Active tab limit" = "Лимит активных вкладок";
 "Agents" = "Агенты";
 "Applies after Deck reopens" = "Применится после повторного открытия Deck";
-"Close headless tabs after" = "Закрывать headless-вкладки через";
+"Close headless tabs after" = "Закрывать скрытые вкладки через";
 "Command line tool" = "Инструмент командной строки";
 "Deck is the default" = "Deck используется по умолчанию";
 "Default browser" = "Браузер по умолчанию";
@@ -276,9 +276,9 @@
 "Install" = "Установить";
 "Installed" = "Установлен";
 "Language" = "Язык";
-"Make Default" = "Сделать основным";
+"Make Default" = "Использовать по умолчанию";
 "Memory %@" = "Память: %@";
-"Opens links from other apps in Deck" = "Открывать ссылки из других приложений в Deck";
+"Opens links from other apps in Deck" = "Открывает в Deck ссылки из других приложений";
 "Search engine" = "Поисковая система";
 "Settings (⌘,)" = "Настройки (⌘,)";
 "Settings" = "Настройки";
@@ -296,10 +296,10 @@
 "Playing audio" = "Воспроизводит звук";
 "Shared" = "Общая";
 "Sleep All Other Tabs" = "Усыпить остальные вкладки";
-"Sleeping soon" = "Скоро заснёт";
-"Sleeps in %d s" = "Заснёт через %d с";
+"Sleeping soon" = "Скоро заснет";
+"Sleeps in %d s" = "Заснет через %d с";
 "Used by an agent" = "Используется агентом";
 "Uses the same memory as the tab above" = "Использует ту же память, что и вкладка выше";
 "Using the camera or microphone" = "Использует камеру или микрофон";
 "Viewing" = "Открыта";
-"Sleeps in %d min" = "Заснёт через %d мин";
+"Sleeps in %d min" = "Заснет через %d мин";

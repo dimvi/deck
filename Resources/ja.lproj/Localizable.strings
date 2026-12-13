@@ -75,7 +75,7 @@
 "Deck %@ is available" = "Deck %@が利用可能です";
 "Deck can’t write to %@. Download the update from GitHub and replace the app yourself." = "%@に書き込めません。GitHubからアップデートをダウンロードして、アプリを手動で置き換えてください。";
 "Deck is up to date" = "Deckは最新です";
-"Deck restarts and your tabs come back" = "Deckが再起動し、タブはそのまま戻ります";
+"Deck restarts and your tabs come back" = "Deckを再起動し、タブを復元します";
 "Details" = "詳細";
 "Developer Tools Help" = "開発ツールのヘルプ";
 "Don't Allow" = "許可しない";

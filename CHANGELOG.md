@@ -2,6 +2,12 @@
 
 Notable changes to Deck. Add an entry under **Unreleased** with each user-visible change; at release time, rename that section to `## <version> - <date>`; `scripts/release.sh` requires it and turns it into the release notes.
 
+## Unreleased
+
+### Changed
+
+- Translations read more naturally, and each language now uses the same words throughout: the update notice, agent and tab sleep terms, and several error and settings messages.
+
 ## 0.1.3 - 2026-12-13
 
 ### Added
