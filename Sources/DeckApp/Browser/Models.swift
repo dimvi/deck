@@ -19,6 +19,8 @@ final class Tab: Identifiable {
     let storage: TabStorage
     /// Agent-only tab. Not shown in the sidebar; runs in a hidden off-screen window.
     let isHeadless: Bool
+    /// Shows Deck's settings instead of a web page. Ends when an address is opened in the tab.
+    var isSettings: Bool
     var url: URL?
     var title: String
     var faviconURL: URL?
@@ -82,10 +84,11 @@ final class Tab: Identifiable {
     /// Last file downloaded by a headless tab
     @ObservationIgnored var lastDownload: URL?
 
-    init(id: Int, url: URL?, title: String, faviconURL: URL? = nil, sleeping: Bool, storage: TabStorage = .main, headless: Bool = false) {
+    init(id: Int, url: URL?, title: String, faviconURL: URL? = nil, sleeping: Bool, storage: TabStorage = .main, headless: Bool = false, settings: Bool = false) {
         self.id = id
         self.storage = storage
         self.isHeadless = headless
+        self.isSettings = settings
         self.url = url
         self.title = title
         self.faviconURL = faviconURL
@@ -137,19 +140,52 @@ final class Tab: Identifiable {
 
     var isBlank: Bool { url == nil }
     /// A blank tab the user opened (⌘T, +). A window a page opened already has a web view, so it is excluded even before its URL arrives.
-    var isEmptyNewTab: Bool { url == nil && webView == nil }
+    var isEmptyNewTab: Bool { url == nil && webView == nil && !isSettings }
     var isSecret: Bool { if case .secret = storage { return true }; return false }
     /// Tabs kept in the session, history and closed-tab list. Private and headless tabs are not kept.
     var isRecorded: Bool { !isHeadless && !isSecret }
     var displayTitle: String {
+        if isSettings { return "Settings" }
         if !title.isEmpty { return title }
         return url?.host() ?? "New Tab"
     }
 
     /// `displayTitle` for the app window. Only the empty-tab fallback is localized; CLI output keeps English.
     var localizedTitle: String {
-        title.isEmpty && url?.host() == nil ? L("New Tab") : displayTitle
+        if isSettings { return L("Settings") }
+        return title.isEmpty && url?.host() == nil ? L("New Tab") : displayTitle
     }
+}
+
+/// Why a tab is awake. Shown in the sidebar's memory popover.
+enum AwakeReason {
+    case viewing, dialog, capture, audio, keepAwake, popup, agent, loading
+    /// Left only moments ago
+    case recent(secondsLeft: Int)
+
+    var text: String {
+        switch self {
+        case .viewing: L("Viewing")
+        case .dialog: L("A dialog is waiting for a response")
+        case .capture: L("Using the camera or microphone")
+        case .audio: L("Playing audio")
+        case .keepAwake: L("Keep Awake")
+        case .popup: L("Connected to the tab you’re viewing")
+        case .agent: L("Used by an agent")
+        case .loading: L("Loading")
+        case .recent(let s): s < 60 ? L("Sleeps in %d s", s) : L("Sleeps in %d min", (s + 59) / 60)
+        }
+    }
+}
+
+/// One awake tab and the memory of its web process
+struct TabMemory: Identifiable {
+    let tab: Tab
+    /// nil until the process has been measured
+    let bytes: UInt64?
+    /// Uses the same process as the tab listed before it
+    let shared: Bool
+    var id: Int { tab.id }
 }
 
 struct LoadError: Equatable {

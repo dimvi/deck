@@ -315,7 +315,7 @@ struct QuitSheet: View {
 
     private func reply(_ quit: Bool) {
         browser.confirmingQuit = false
-        if quit { browser.downloadHandler.cancelAll() }
+        if quit { browser.downloadHandler.cancelAll() } else { Relaunch.pending = false }
         NSApp.reply(toApplicationShouldTerminate: quit)
     }
 }

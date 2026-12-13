@@ -20,6 +20,7 @@ struct HeadRow: View {
 struct Sidebar: View {
     @Environment(Browser.self) private var browser
     @Binding var headlessOpen: Bool
+    @Binding var resourcesOpen: Bool
     @State private var showDownloads = false
     @State private var tailDrop: VerticalEdge?
 
@@ -48,7 +49,8 @@ struct Sidebar: View {
                 guard case .tab(let id) = item else { return nil }
                 return SidebarDrop(line: .top) { browser.moveTab(id: id, before: nil) }
             })
-            Footer(showDownloads: $showDownloads)
+            Footer(showDownloads: $showDownloads, resourcesOpen: $resourcesOpen)
+                .onChange(of: resourcesOpen) { _, open in if open { showDownloads = false } }
         }
         .padding(.horizontal, DeckToken.sidebarPad)
         .frame(width: DeckToken.sidebarWidth)
@@ -134,7 +136,8 @@ struct TabRow: View {
         let active = browser.activeID == tab.id
         HStack(spacing: DeckToken.s2_5) {
             Group {
-                if tab.isLoading && !tab.isSleeping { Spinner() } else { Favicon(url: tab.faviconURL, dimmed: tab.isSleeping) }
+                if tab.isSettings { Image(systemName: "gearshape").font(.system(size: 13, weight: .medium)).foregroundStyle(Color.deck.textSecondary) }
+                else if tab.isLoading && !tab.isSleeping { Spinner() } else { Favicon(url: tab.faviconURL, dimmed: tab.isSleeping) }
             }
             .frame(width: DeckToken.favSize, height: DeckToken.favSize)
             Text(tab.localizedTitle)
@@ -528,6 +531,7 @@ struct HeadlessPanelRow: View {
 struct Footer: View {
     @Environment(Browser.self) private var browser
     @Binding var showDownloads: Bool
+    @Binding var resourcesOpen: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: DeckToken.s2) {
@@ -540,23 +544,20 @@ struct Footer: View {
                 }
             }
             if let release = Updater.shared.available { updateTile(release) }
-            HStack {
-                Text(L("Active tabs %d / %d", browser.liveCount, browser.maxLive))
-                Spacer()
-                if !browser.downloads.isEmpty {
-                    Button { showDownloads.toggle() } label: {
-                        HStack(spacing: 4) {
-                            if browser.downloads.contains(where: { $0.state == .running }) { Spinner(size: 10) } else { Image(systemName: "arrow.down.circle") }
-                            Text(L("Downloads"))
-                        }
-                    }.buttonStyle(PressFade())
-                    Text("·")
+            HStack(spacing: DeckToken.s0_5) {
+                ResourceButton(open: $resourcesOpen)
+                Spacer(minLength: 0)
+                if browser.downloads.contains(where: { $0.state == .running }) {
+                    Button { showDownloads.toggle() } label: { Spinner(size: 13).frame(width: 24, height: 24).contentShape(Rectangle()) }
+                        .buttonStyle(PressFade()).help(L("Downloads"))
+                } else if !browser.downloads.isEmpty {
+                    IconButton(symbol: "arrow.down.circle", size: 24, iconSize: 13, help: L("Downloads")) { showDownloads.toggle() }
                 }
-                Text(formatBytes(browser.memoryBytes)).monospacedDigit()
+                IconButton(symbol: "gearshape", size: 24, iconSize: 13, help: L("Settings (⌘,)")) { browser.openSettings() }
             }
             .deckText(DeckType.caption)
-            .foregroundStyle(Color.deck.textTertiary)
-            .padding(.horizontal, DeckToken.s2_5)
+            .foregroundStyle(Color.deck.textSecondary)
+            .padding(.trailing, DeckToken.s1)
             .frame(height: 28)
         }
         .padding(.bottom, DeckToken.s1)

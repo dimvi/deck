@@ -49,7 +49,7 @@ extension Browser {
         if !t.blockedPopups.isEmpty { parts.append("popups blocked \(t.blockedPopups.count)") }
         if t.agentActivity != nil && !t.isHeadless { parts.append("agent acting") }
         let state = parts.isEmpty ? "-" : parts.joined(separator: "·")
-        let url = t.url.map(Self.short) ?? "(new tab)"
+        let url = t.url.map(Self.short) ?? (t.isSettings ? "(Deck settings)" : "(new tab)")
         var tail = t.id == activeID ? "" : "  (viewed \(Self.ago(t.lastActive)) ago)"
         if t.isHeadless {
             tail = "  (last command \(Self.ago(t.lastAgent)) ago)"
@@ -74,6 +74,7 @@ extension Browser {
 
     /// Wakes the tab if it is asleep, then waits until loading finishes
     func ensureLive(_ tab: Tab, timeout: Double = 20) async throws -> WKWebView {
+        if tab.isSettings { throw CommandError("#\(tab.id) is Deck's settings tab, not a web page.") }
         if tab.isBlank { throw CommandError("#\(tab.id) is an empty new tab. Open a page first with `deck go \(tab.id) <url>`.") }
         if tab.isSleeping { wake(tab); try await Task.sleep(for: .milliseconds(200)) }
         guard let wv = tab.webView else { throw CommandError("Could not load the page in tab #\(tab.id).") }

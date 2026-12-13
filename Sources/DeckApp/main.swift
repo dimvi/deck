@@ -4,6 +4,7 @@ import SwiftUI
 
 MainActor.assumeIsolated {
     let app = NSApplication.shared
+    if DeckProtocol.isolatedHome != nil { IsolatedWindows.install() }
     let delegate = AppDelegate()
     app.delegate = delegate
     // An isolated run (DECK_HOME) stays out of the Dock and its window sits on the layer just above the desktop. QA tools capture the window and click through the accessibility API.
@@ -79,6 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         browser.saveNow()
         server?.stop()
+        Relaunch.startHelperIfPending()
     }
 
     /// Checks for a new version each time Deck comes to the front (at most once an hour, see Updater)
@@ -97,7 +99,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func openExternal(_ url: URL) {
-        if let blank = browser.activeTab, blank.isBlank { browser.load(blank, url: url) } else { browser.newTab(url: url) }
+        if let blank = browser.activeTab, blank.isBlank, !blank.isSettings { browser.load(blank, url: url) } else { browser.newTab(url: url) }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
@@ -114,9 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.delegate = self
         window.contentView = NSHostingView(rootView: RootView().environment(browser).environment(address))
         if DeckProtocol.isolatedHome != nil {
-            // Keep it behind the desktop so it neither moves the user's Deck window nor shows up to the user.
-            // Off-screen windows can't be captured, so keep it on screen but below the desktop layer.
-            window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)) - 1)
+            window.level = IsolatedWindows.level
             window.collectionBehavior = [.stationary, .ignoresCycle]
             if let screen = NSScreen.main { window.setFrameOrigin(NSPoint(x: screen.visibleFrame.minX, y: screen.visibleFrame.minY)) }
             window.orderFrontRegardless()

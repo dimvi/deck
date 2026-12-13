@@ -5,6 +5,7 @@
 - [Using Deck with an agent](#using-deck-with-an-agent)
 - [Headless tabs](#headless-tabs)
 - [Tab sleep](#tab-sleep)
+- [Settings](#settings)
 - [Private tabs](#private-tabs)
 - [Address bar and tab navigation](#address-bar-and-tab-navigation)
 - [Dialogs and site permissions](#dialogs-and-site-permissions)
@@ -57,11 +58,27 @@ To save resources, only the tab you are viewing stays alive; the others sleep. A
   - a login pop-up and the tab that opened it, while you are looking at either
 - Even with these exceptions, no more than 6 tabs stay awake (the limit).
 
-Settings:
+Change the sleep time and the limit in [Settings](#settings).
 
-```sh
-defaults write dev.deck.browser sleepAfter -int 60   # seconds before a tab you left sleeps
-```
+The numbers at the bottom of the sidebar are the active tabs and their limit, then the memory Deck uses. Click them to list the awake tabs, largest memory first, with why each is awake or how long until it sleeps.
+
+- Click a row to go to that tab, or its moon button to put it to sleep now.
+- **Sleep All Other Tabs** leaves out the tab you are viewing, Keep Awake tabs, tabs using the camera or microphone, tabs showing a dialog, a sign-in pop-up and its opener, and tabs an agent is using. Tabs playing sound are put to sleep.
+- When several tabs share one web process, only the first shows the memory and the others say "Shared".
+
+## Settings
+
+**Deck → Settings…**, ⌘, or the gear at the bottom of the sidebar opens it in a tab, or goes to that tab if it is already open.
+
+| Setting | What it does |
+|---|---|
+| Language | Follows macOS by default. A change applies after Deck reopens |
+| Search engine | Google, Naver, Bing or DuckDuckGo |
+| Default browser | Opens links from other apps in Deck |
+| Sleep tabs after | 15 seconds by default |
+| Active tab limit | 6 by default |
+| Command line tool | Installs the `deck` command and the Claude skill |
+| Close headless tabs after | 10 minutes after the last command by default |
 
 ## Private tabs
 
@@ -134,6 +151,8 @@ export DECK_HOME=/tmp/deck-test
 - Data files live in `$DECK_HOME`, downloads in `$DECK_HOME/Downloads`, and cookies and logins in a separate store.
 - The socket is `deck-<hash>.sock` in the user's temporary folder; the hash comes from the `DECK_HOME` path, so each path is its own instance.
 - The app does not appear in the Dock and never activates. Its window sits just above the desktop so it never covers your work, but `screencapture -l <window number>` can capture it.
+- Settings are stored separately in `dev.deck.browser.isolated`, so tests never change yours.
+- Drop-downs, context menus and alerts also stay below the desktop (`IsolatedWindows`), so opening them never shows anything on the user’s screen.
 - Keychain passwords use the separate creator code `DKTS`.
 - `DECK_APPEARANCE=light` or `dark` forces an appearance. `-AppleLanguages "(en)"` or `"(ko)"` forces the UI language.
 

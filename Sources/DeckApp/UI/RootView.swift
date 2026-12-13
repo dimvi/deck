@@ -4,12 +4,13 @@ struct RootView: View {
     @Environment(Browser.self) private var browser
     @Environment(AddressModel.self) private var address
     @State private var headlessOpen = false
+    @State private var resourcesOpen = false
 
     var body: some View {
         let secret = browser.activeTab?.isSecret == true
         HStack(spacing: 0) {
             if browser.sidebarVisible {
-                Sidebar(headlessOpen: $headlessOpen).transition(.move(edge: .leading))
+                Sidebar(headlessOpen: $headlessOpen, resourcesOpen: $resourcesOpen).transition(.move(edge: .leading))
             }
             VStack(spacing: 0) {
                 TopBar().zIndex(1)
@@ -40,6 +41,19 @@ struct RootView: View {
                 }
             }
         }
+        // Tab and memory popover, above the sidebar footer
+        .overlayPreferenceValue(ResourceButtonFrame.self) { anchor in
+            GeometryReader { g in
+                if let anchor {
+                    let r = g[anchor]
+                    Color.clear.contentShape(Rectangle()).onTapGesture { resourcesOpen = false }
+                    ResourcePanel { resourcesOpen = false }
+                        .frame(height: max(0, r.minY - DeckToken.s2 - DeckToken.topBarHeight), alignment: .bottom)
+                        .offset(x: r.minX, y: DeckToken.topBarHeight)
+                }
+            }
+        }
+        .onChange(of: browser.sidebarVisible) { resourcesOpen = false }
         // The quit confirmation covers the whole window
         .overlay { if browser.confirmingQuit { QuitSheet() } }
         .onChange(of: browser.activeID) { browser.addressPopover = nil }

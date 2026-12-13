@@ -26,7 +26,7 @@ enum Store {
 
 /// Tab list restored when the app is relaunched
 struct SessionFile: Codable {
-    struct Entry: Codable { var url: URL?; var title: String; var faviconURL: URL?; var keepAwake: Bool? }
+    struct Entry: Codable { var url: URL?; var title: String; var faviconURL: URL?; var keepAwake: Bool?; var settings: Bool? }
     var tabs: [Entry]
     var activeIndex: Int?
 }

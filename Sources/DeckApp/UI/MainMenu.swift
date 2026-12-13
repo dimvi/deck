@@ -30,6 +30,8 @@ enum MainMenu {
             NSMenuItem(title: L("About Deck"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: ""),
             Item(L("Check for Updates…")) { Updater.shared.checkNow() },
             .separator(),
+            Item(L("Settings…"), ",") { b.openSettings() },
+            .separator(),
             Item(L("Set as Default Browser")) { setDefaultBrowser() },
             Item(L("Install Command Line Tool…")) { installCommandLineTool() },
             .separator(),
@@ -108,6 +110,13 @@ enum MainMenu {
         for scheme in ["http", "https"] {
             NSWorkspace.shared.setDefaultApplication(at: appURL, toOpenURLsWithScheme: scheme) { _ in }
         }
+    }
+
+    /// Whether ~/.local/bin/deck leads to this app's CLI
+    static var commandLineToolInstalled: Bool {
+        let link = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".local/bin/deck")
+        let cli = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/deck-cli")
+        return link.resolvingSymlinksInPath().path == cli.resolvingSymlinksInPath().path
     }
 
     /// Links ~/.local/bin/deck to the CLI inside this app and, if Claude Code is installed, links the skill

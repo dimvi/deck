@@ -71,9 +71,8 @@ final class AddressModel {
         if let c = completion(browser) {
             out.append(Suggestion(kind: .go, title: c.text, detail: L("Open"), url: c.url, tabID: nil, faviconURL: nil))
         }
-        if let url = Browser.resolve(q) {
-            let isSearch = url.host() == "www.google.com" && url.path == "/search" && !q.contains("google.com")
-            out.append(Suggestion(kind: isSearch ? .search : .go, title: isSearch ? L("Search %@", q) : q, detail: isSearch ? "Google" : L("Open"), url: url, tabID: nil, faviconURL: nil))
+        if let (url, isSearch) = Browser.interpret(q) {
+            out.append(Suggestion(kind: isSearch ? .search : .go, title: isSearch ? L("Search %@", q) : q, detail: isSearch ? SearchEngine.current.name : L("Open"), url: url, tabID: nil, faviconURL: nil))
         }
         let s = q.lowercased()
         let match = { (t: String, u: String) in t.lowercased().contains(s) || u.lowercased().contains(s) }
@@ -117,7 +116,7 @@ struct AddressField: View {
             } else {
                 Text(display(tab))
                     .deckText(DeckType.body)
-                    .foregroundStyle(tab?.url == nil ? Color.deck.textTertiary : Color.deck.textPrimary)
+                    .foregroundStyle(tab?.url == nil && tab?.isSettings != true ? Color.deck.textTertiary : Color.deck.textPrimary)
                     .lineLimit(1)
                     .truncationMode(.middle)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -165,6 +164,7 @@ struct AddressField: View {
     }
 
     private func display(_ tab: Tab?) -> String {
+        if tab?.isSettings == true { return L("Settings") }
         guard let url = tab?.url else { return L("Address or search") }
         var host = url.host() ?? url.absoluteString
         if host.hasPrefix("www.") { host.removeFirst(4) }
@@ -180,7 +180,7 @@ struct AddressField: View {
     @ViewBuilder private func leadingIcon(_ tab: Tab?) -> some View {
         let insecure = tab?.url?.scheme == "http" && !ErrorPage.isLocal(tab?.url)
         let secret = tab?.isSecret == true
-        let icon = Image(systemName: secret ? "eye.slash" : model.editing || tab?.url == nil ? "magnifyingglass" : insecure ? "exclamationmark.triangle" : "lock")
+        let icon = Image(systemName: tab?.isSettings == true && !model.editing ? "gearshape" : secret ? "eye.slash" : model.editing || tab?.url == nil ? "magnifyingglass" : insecure ? "exclamationmark.triangle" : "lock")
             .font(.system(size: 12, weight: .medium))
             .foregroundStyle(secret ? Color.deck.secret : insecure && !model.editing ? Color.deck.danger : Color.deck.textTertiary)
         if let tab, tab.url != nil, !model.editing {

@@ -2,6 +2,19 @@
 
 Notable changes to Deck. Add an entry under **Unreleased** with each user-visible change; at release time, rename that section to `## <version> - <date>`; `scripts/release.sh` requires it and turns it into the release notes.
 
+## Unreleased
+
+### Added
+
+- A settings tab (**Deck → Settings…**, ⌘, or the gear at the bottom of the sidebar) for the language, search engine, default browser, tab sleep time, active tab limit, command line tool and headless tab timeout.
+- Clicking the tab count and memory at the bottom of the sidebar lists the awake tabs with their memory and why each is awake. Tabs can be put to sleep there one by one or all at once.
+- The app language can be set separately from the macOS language. It applies after Deck reopens.
+- The address bar can search with Google, Naver, Bing or DuckDuckGo.
+
+### Changed
+
+- The sidebar footer shows the active tab count and memory as icons with numbers in a more readable color, and downloads are now an icon button on the right.
+
 ## 0.1.2 - 2026-12-11
 
 ### Added

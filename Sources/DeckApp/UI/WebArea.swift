@@ -15,7 +15,7 @@ struct WebArea: View {
             Color.deck.bgSurface
             WebContainer(browser: browser, signature: signature)
                 .opacity(covered ? 0 : 1)
-            if let tab, tab.isBlank { NewTabPage() }
+            if let tab, tab.isSettings { SettingsPage() } else if let tab, tab.isBlank { NewTabPage() }
             if let tab, tab.crashed { CrashPage(tab: tab) }
             else if let tab, let err = tab.loadError { ErrorPage(tab: tab, error: err) }
             if let tab, let m = tab.autofill, tab.pendingDialog == nil {

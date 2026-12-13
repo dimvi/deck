@@ -16,15 +16,19 @@ final class Browser {
     private(set) var bookmarks: [Bookmark] = []
     private(set) var downloads: [DownloadItem] = []
     /// Upper bound on how many tabs can be alive at once. Even if many tabs are kept awake by exceptions (audio, popups, agents), this number is never exceeded.
-    var maxLive: Int = UserDefaults.standard.object(forKey: "maxLive") as? Int ?? 6 {
-        didSet { UserDefaults.standard.set(maxLive, forKey: "maxLive"); enforceLiveLimit() }
+    var maxLive: Int = Preferences.int("maxLive", default: 6) {
+        didSet { Preferences.store.set(maxLive, forKey: "maxLive"); enforceLiveLimit() }
     }
     /// A tab other than the current one goes to sleep after not being viewed for this many seconds
-    @ObservationIgnored let sleepAfter = TimeInterval(UserDefaults.standard.object(forKey: "sleepAfter") as? Int ?? 15)
+    var sleepAfter = TimeInterval(Preferences.int("sleepAfter", default: 15)) {
+        didSet { Preferences.store.set(Int(sleepAfter), forKey: "sleepAfter") }
+    }
     /// Tabs touched by a CLI command stay awake for this many seconds, so page state does not vanish while the agent thinks about its next command.
     @ObservationIgnored let agentKeepAlive: TimeInterval = 120
     /// A headless tab closes by itself after this many seconds without a command
-    @ObservationIgnored let headlessIdle = TimeInterval(UserDefaults.standard.object(forKey: "headlessIdle") as? Int ?? 600)
+    var headlessIdle = TimeInterval(Preferences.int("headlessIdle", default: 600)) {
+        didSet { Preferences.store.set(Int(headlessIdle), forKey: "headlessIdle") }
+    }
     /// Number of headless tabs that can be open at once via `deck open --headless`. Popups opened by pages do not count.
     @ObservationIgnored let maxHeadless = 4
     /// When the user presses the Stop button in the sidebar, agent action commands are blocked
@@ -76,7 +80,7 @@ final class Browser {
         history = Store.load([Visit].self, "history.json") ?? []
         let session = Store.load(SessionFile.self, "session.json")
         for e in session?.tabs ?? [] {
-            let t = Tab(id: takeID(), url: e.url, title: e.title, faviconURL: e.faviconURL, sleeping: e.url != nil)
+            let t = Tab(id: takeID(), url: e.url, title: e.title, faviconURL: e.faviconURL, sleeping: e.url != nil, settings: e.settings ?? false)
             t.keepAwake = e.keepAwake ?? false
             tabs.append(t)
         }
@@ -105,7 +109,7 @@ final class Browser {
     func saveNow() {
         saveScheduled = false
         let kept = tabs.filter(\.isRecorded)
-        let entries = kept.map { SessionFile.Entry(url: $0.url, title: $0.title, faviconURL: $0.faviconURL, keepAwake: $0.keepAwake ? true : nil) }
+        let entries = kept.map { SessionFile.Entry(url: $0.url, title: $0.title, faviconURL: $0.faviconURL, keepAwake: $0.keepAwake ? true : nil, settings: $0.isSettings ? true : nil) }
         Store.save(SessionFile(tabs: entries, activeIndex: kept.firstIndex { $0.id == activeID }), "session.json")
         Store.save(bookmarks, "bookmarks.json")
         Store.save(Array(history.suffix(5000)), "history.json")
@@ -119,9 +123,9 @@ final class Browser {
     /// Headless tabs are never shown on the user's screen, regardless of `activate`.
     @discardableResult
     func newTab(url: URL?, activate shouldActivate: Bool = true, after: Tab? = nil, configuration: WKWebViewConfiguration? = nil,
-                storage: TabStorage? = nil, headless: Bool? = nil) -> Tab {
+                storage: TabStorage? = nil, headless: Bool? = nil, settings: Bool = false) -> Tab {
         let isHeadless = headless ?? after?.isHeadless ?? false
-        let tab = Tab(id: takeID(), url: url, title: "", sleeping: false, storage: storage ?? after?.storage ?? .main, headless: isHeadless)
+        let tab = Tab(id: takeID(), url: url, title: "", sleeping: false, storage: storage ?? after?.storage ?? .main, headless: isHeadless, settings: settings)
         if configuration != nil { tab.openerID = after?.id }
         if isHeadless {
             tab.lastAgent = Date()
@@ -145,6 +149,12 @@ final class Browser {
         if shouldActivate { activate(tab) } else { enforceLiveLimit(); container?.sync() }
         scheduleSave()
         return tab
+    }
+
+    /// Shows the settings tab, opening it if there is none
+    func openSettings() {
+        if let t = tabs.first(where: \.isSettings) { activate(t) } else { newTab(url: nil, settings: true) }
+        container?.window?.makeKeyAndOrderFront(nil)
     }
 
     /// Opens an agent-only headless tab. If login is true it uses the user's logins (default store); otherwise a fresh store of its own.
@@ -246,6 +256,7 @@ final class Browser {
     }
 
     func load(_ tab: Tab, url: URL) {
+        tab.isSettings = false
         tab.url = url
         tab.loadError = nil
         if tab.webView == nil { makeWebView(for: tab) }
@@ -257,18 +268,19 @@ final class Browser {
         scheduleSave()
     }
 
-    static func resolve(_ raw: String) -> URL? {
+    static func resolve(_ raw: String) -> URL? { interpret(raw)?.url }
+
+    /// Reads input as an address; anything else becomes a search with the chosen engine.
+    static func interpret(_ raw: String) -> (url: URL, isSearch: Bool)? {
         let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !s.isEmpty else { return nil }
-        if s.contains("://") || s.hasPrefix("about:") || s.hasPrefix("file:") || s.hasPrefix("data:") { return URL(string: s) }
+        if s.contains("://") || s.hasPrefix("about:") || s.hasPrefix("file:") || s.hasPrefix("data:") { return URL(string: s).map { ($0, false) } }
         let hostLike = !s.contains(" ") && (s.contains(".") || s.hasPrefix("localhost") || s.range(of: #"^[\d.]+(:\d+)?(/.*)?$"#, options: .regularExpression) != nil)
         if hostLike {
             let local = s.hasPrefix("localhost") || s.hasPrefix("127.") || s.hasPrefix("0.0.0.0")
-            if let u = URL(string: (local ? "http://" : "https://") + s), u.host() != nil { return u }
+            if let u = URL(string: (local ? "http://" : "https://") + s), u.host() != nil { return (u, false) }
         }
-        var c = URLComponents(string: "https://www.google.com/search")!
-        c.queryItems = [URLQueryItem(name: "q", value: s)]
-        return c.url
+        return SearchEngine.current.url(for: s).map { ($0, true) }
     }
 
     // MARK: Sleep
@@ -336,22 +348,42 @@ final class Browser {
         for t in tabs where !t.isSleeping && !t.isBlank && !keepsAwake(t, now: now) { sleep(t) }
     }
 
-    /// Cases where a background tab must stay awake. Only those where sleeping would interrupt what the user was doing.
-    private func keepsAwake(_ t: Tab, now: Date) -> Bool {
-        if t.id == activeID || t.keepAwake || t.pendingDialog != nil || t.agentActivity != nil { return true }
-        if now.timeIntervalSince(t.lastActive) < sleepAfter { return true }
-        if now.timeIntervalSince(t.lastAgent) < agentKeepAlive { return true }
-        // A background tab on its first load (⌘-click, deck open --bg) stays until loaded. Pages that load forever are cut off after 1 minute.
-        if t.isLoading, now.timeIntervalSince(t.lastActive) < 60 { return true }
+    private func keepsAwake(_ t: Tab, now: Date) -> Bool { awakeReason(t, now: now) != nil }
+
+    /// Why a tab stays awake; nil if it can sleep now. A background tab has one only where sleeping would interrupt what the user was doing.
+    func awakeReason(_ t: Tab, now: Date) -> AwakeReason? {
+        if t.id == activeID { return .viewing }
+        if t.pendingDialog != nil { return .dialog }
         if let wv = t.webView {
-            // Playing audio, or using the camera or microphone
-            if WebKitSPI.isPlayingAudio(wv) { return true }
-            if wv.cameraCaptureState != .none || wv.microphoneCaptureState != .none { return true }
+            if wv.cameraCaptureState != .none || wv.microphoneCaptureState != .none { return .capture }
+            if WebKitSPI.isPlayingAudio(wv) { return .audio }
         }
+        if t.keepAwake { return .keepAwake }
         // A login popup and the tab that opened it message each other. If the user is viewing either one, keep the other awake too.
-        if let opener = t.openerID, opener == activeID { return true }
-        if activeTab?.openerID == t.id { return true }
-        return false
+        if let opener = t.openerID, opener == activeID { return .popup }
+        if activeTab?.openerID == t.id { return .popup }
+        if t.agentActivity != nil || now.timeIntervalSince(t.lastAgent) < agentKeepAlive { return .agent }
+        let away = now.timeIntervalSince(t.lastActive)
+        // A background tab on its first load (⌘-click, deck open --bg) stays until loaded. Pages that load forever are cut off after 1 minute.
+        if t.isLoading, away < 60 { return .loading }
+        if away < sleepAfter { return .recent(secondsLeft: Int((sleepAfter - away).rounded(.up))) }
+        return nil
+    }
+
+    /// Tabs that "Sleep All Other Tabs" puts to sleep. Leaves out those where sleeping would lose something: calls, dialogs, sign-ins, agent work and Keep Awake tabs.
+    func sleepableOthers(now: Date) -> [Tab] {
+        tabs.filter { t in
+            guard !t.isSleeping, !t.isBlank else { return false }
+            switch awakeReason(t, now: now) {
+            case nil, .audio, .loading, .recent: return true
+            case .viewing, .dialog, .capture, .keepAwake, .popup, .agent: return false
+            }
+        }
+    }
+
+    func sleepAll(_ list: [Tab]) {
+        list.forEach(sleep)
+        refreshMemory()
     }
 
     // MARK: WebView
@@ -629,12 +661,44 @@ final class Browser {
 
     // MARK: Memory
 
-    private func refreshMemory() {
-        var pids = Set<pid_t>([getpid()])
-        for t in tabs + headlessTabs {
-            if let wv = t.webView, let pid = WebKitSPI.webProcessID(wv) { pids.insert(pid) }
+    /// Memory of each process in use: this app and the web processes of live tabs
+    private(set) var processMemory: [pid_t: UInt64] = [:]
+
+    func refreshMemory() {
+        let pids = Set((tabs + headlessTabs).compactMap(Self.process) + [getpid()])
+        processMemory = Dictionary(uniqueKeysWithValues: pids.map { ($0, Self.footprint(of: $0)) })
+        memoryBytes = processMemory.values.reduce(0, +)
+    }
+
+    private static func process(_ t: Tab) -> pid_t? { t.webView.flatMap(WebKitSPI.webProcessID) }
+
+    var appMemory: UInt64 { processMemory[getpid()] ?? 0 }
+
+    /// Memory used only by headless tabs
+    var headlessMemory: UInt64 {
+        Set(headlessTabs.compactMap(Self.process)).subtracting(tabs.compactMap(Self.process)).reduce(0) { $0 + (processMemory[$1] ?? 0) }
+    }
+
+    /// Awake tabs, largest memory first. WebKit can run several tabs of one site in one process; those are listed together and only the first has the figure.
+    func tabMemory() -> [TabMemory] {
+        let live = tabs.filter { !$0.isSleeping && !$0.isBlank }.map { (tab: $0, pid: Self.process($0)) }
+        let sorted = live.enumerated().sorted { a, b in
+            let x = a.element.pid.flatMap { processMemory[$0] } ?? 0, y = b.element.pid.flatMap { processMemory[$0] } ?? 0
+            if x != y { return x > y }
+            let p = a.element.pid ?? 0, q = b.element.pid ?? 0
+            return p == q ? a.offset < b.offset : p < q
+        }.map(\.element)
+        var seen = Set<pid_t>()
+        return sorted.map { e in
+            TabMemory(tab: e.tab, bytes: e.pid.flatMap { processMemory[$0] }, shared: e.pid.map { !seen.insert($0).inserted } ?? false)
         }
-        memoryBytes = pids.reduce(0) { $0 + Self.footprint(of: $1) }
+    }
+
+    /// Memory of the processes that only these tabs use
+    func memoryFreed(bySleeping list: [Tab]) -> UInt64 {
+        let ids = Set(list.map(\.id))
+        let kept = Set((tabs + headlessTabs).filter { !ids.contains($0.id) }.compactMap(Self.process))
+        return Set(list.compactMap(Self.process)).subtracting(kept).reduce(0) { $0 + (processMemory[$1] ?? 0) }
     }
 
     private static func footprint(of pid: pid_t) -> UInt64 {

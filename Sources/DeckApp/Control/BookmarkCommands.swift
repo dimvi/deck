@@ -34,7 +34,7 @@ enum BookmarkCommands {
                     let bm = b.addBookmark(url: url, title: title ?? t.title, faviconURL: t.faviconURL, shorten: title == nil)
                     return "Added: \(bm.id)\t\(bm.title) · \(bm.url.absoluteString)"
                 }
-                guard let url = Browser.resolve(target), url.host() != "www.google.com" || target.contains("google") else {
+                guard let (url, isSearch) = Browser.interpret(target), !isSearch else {
                     throw CommandError("Could not interpret '\(target)' as a tab or URL.")
                 }
                 let bm = b.addBookmark(url: url, title: title ?? "", faviconURL: nil, shorten: title == nil)
