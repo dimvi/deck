@@ -5,6 +5,14 @@ struct RootView: View {
     @Environment(AddressModel.self) private var address
     @State private var headlessOpen = false
     @State private var resourcesOpen = false
+    @State private var width: CGFloat = 0
+    /// True while the sidebar is hidden only because the window got too narrow for it
+    @State private var sidebarAutoHidden = false
+
+    /// Narrowest the window can go (sidebar hidden)
+    static let minWidth: CGFloat = 400
+    /// Below this width the sidebar would leave the page less than minWidth, so it hides itself
+    static let sidebarFitWidth: CGFloat = DeckToken.sidebarWidth + minWidth
 
     var body: some View {
         let secret = browser.activeTab?.isSecret == true
@@ -53,7 +61,15 @@ struct RootView: View {
                 }
             }
         }
-        .onChange(of: browser.sidebarVisible) { resourcesOpen = false }
+        .onChange(of: browser.sidebarVisible) { _, visible in
+            resourcesOpen = false
+            if visible {
+                sidebarAutoHidden = false
+                if width > 0, width < Self.sidebarFitWidth { widenWindowForSidebar() }
+            } else if width >= Self.sidebarFitWidth {
+                sidebarAutoHidden = false
+            }
+        }
         // The quit confirmation covers the whole window
         .overlay { if browser.confirmingQuit { QuitSheet() } }
         .onChange(of: browser.activeID) { browser.addressPopover = nil }
@@ -67,7 +83,28 @@ struct RootView: View {
             .animation(DeckToken.ease.animation(DeckToken.durBase), value: secret)
         }
         .ignoresSafeArea()
-        .frame(minWidth: 720, minHeight: 480)
+        // Like Finder and Mail: a narrow window folds the sidebar away, and widening it again brings the sidebar back.
+        // A sidebar the user hid with ⌘S stays hidden.
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
+            width = w
+            if w < Self.sidebarFitWidth, browser.sidebarVisible {
+                sidebarAutoHidden = true
+                browser.sidebarVisible = false
+            } else if w >= Self.sidebarFitWidth, sidebarAutoHidden {
+                sidebarAutoHidden = false
+                browser.sidebarVisible = true
+            }
+        }
+        .frame(minWidth: Self.minWidth, minHeight: 480)
+    }
+
+    /// Showing the sidebar in a window too narrow for it widens the window, keeping its left edge
+    private func widenWindowForSidebar() {
+        guard let window = NSApp.windows.first(where: { $0 is DeckWindow }), !window.styleMask.contains(.fullScreen) else { return }
+        var frame = window.frame
+        frame.size.width += Self.sidebarFitWidth - width
+        // No animation: the in-between widths are below sidebarFitWidth and would fold the sidebar away again
+        window.setFrame(frame, display: true, animate: false)
     }
 }
 
