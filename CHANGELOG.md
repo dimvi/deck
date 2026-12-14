@@ -2,6 +2,12 @@
 
 Notable changes to Deck. Add an entry under **Unreleased** with each user-visible change; at release time, rename that section to `## <version> - <date>`; `scripts/release.sh` requires it and turns it into the release notes.
 
+## 0.1.5 - 2026-12-14
+
+### Changed
+
+- The window can be made as narrow as 400 points. Below 640 points the sidebar folds away by itself and comes back when the window is widened again; a sidebar hidden with ⌘S stays hidden. Showing the sidebar in a narrow window widens the window to fit it.
+
 ## 0.1.4 - 2026-12-13
 
 ### Changed
