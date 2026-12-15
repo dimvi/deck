@@ -21,7 +21,7 @@ struct Sidebar: View {
     @Environment(Browser.self) private var browser
     @Binding var headlessOpen: Bool
     @Binding var resourcesOpen: Bool
-    @State private var showDownloads = false
+    @Binding var downloadsOpen: Bool
     @State private var tailDrop: VerticalEdge?
 
     var body: some View {
@@ -49,14 +49,10 @@ struct Sidebar: View {
                 guard case .tab(let id) = item else { return nil }
                 return SidebarDrop(line: .top) { browser.moveTab(id: id, before: nil) }
             })
-            Footer(showDownloads: $showDownloads, resourcesOpen: $resourcesOpen)
-                .onChange(of: resourcesOpen) { _, open in if open { showDownloads = false } }
+            Footer(showDownloads: $downloadsOpen, resourcesOpen: $resourcesOpen)
         }
         .padding(.horizontal, DeckToken.sidebarPad)
         .frame(width: DeckToken.sidebarWidth)
-        .overlay(alignment: .bottomLeading) {
-            if showDownloads { DownloadsPanel(visible: $showDownloads).offset(x: DeckToken.sidebarPad, y: -76) }
-        }
     }
 }
 
@@ -555,6 +551,7 @@ struct Footer: View {
                 }
                 IconButton(symbol: "gearshape", size: 24, iconSize: 13, help: L("Settings (⌘,)")) { browser.openSettings() }
             }
+            .anchorPreference(key: DownloadsButtonFrame.self, value: .bounds) { showDownloads ? $0 : nil }
             .deckText(DeckType.caption)
             .foregroundStyle(Color.deck.textSecondary)
             .padding(.trailing, DeckToken.s1)
@@ -644,6 +641,12 @@ struct Footer: View {
     }
 }
 
+/// Position of the sidebar footer row that holds the downloads button. Has a value only while the downloads popover is open.
+struct DownloadsButtonFrame: PreferenceKey {
+    static let defaultValue: Anchor<CGRect>? = nil
+    static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) { value = value ?? nextValue() }
+}
+
 struct DownloadsPanel: View {
     @Environment(Browser.self) private var browser
     @Binding var visible: Bool
@@ -657,12 +660,22 @@ struct DownloadsPanel: View {
                     .buttonStyle(DeckButton(kind: .ghost, height: DeckToken.btnHeightSm))
             }
             .padding(.leading, DeckToken.s2_5)
-            ForEach(browser.downloads) { d in DownloadRow(item: d) }
+            // Rows that no longer fit between the footer and the top bar scroll
+            ViewThatFits(in: .vertical) {
+                rows
+                ScrollView(showsIndicators: false) { rows }
+            }
         }
         .padding(DeckToken.popoverPad)
         .frame(width: 320)
         .background(RoundedRectangle(cornerRadius: DeckToken.popoverRadius, style: .continuous).fill(Color.deck.bgRaised))
         .deckShadow(DeckShadow.level1, cornerRadius: DeckToken.popoverRadius)
+    }
+
+    private var rows: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(browser.downloads) { d in DownloadRow(item: d) }
+        }
     }
 }
 

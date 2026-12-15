@@ -5,6 +5,7 @@ struct RootView: View {
     @Environment(AddressModel.self) private var address
     @State private var headlessOpen = false
     @State private var resourcesOpen = false
+    @State private var downloadsOpen = false
     @State private var width: CGFloat = 0
     /// True while the sidebar is hidden only because the window got too narrow for it
     @State private var sidebarAutoHidden = false
@@ -18,7 +19,7 @@ struct RootView: View {
         let secret = browser.activeTab?.isSecret == true
         HStack(spacing: 0) {
             if browser.sidebarVisible {
-                Sidebar(headlessOpen: $headlessOpen, resourcesOpen: $resourcesOpen).transition(.move(edge: .leading))
+                Sidebar(headlessOpen: $headlessOpen, resourcesOpen: $resourcesOpen, downloadsOpen: $downloadsOpen).transition(.move(edge: .leading))
             }
             VStack(spacing: 0) {
                 TopBar().zIndex(1)
@@ -61,8 +62,24 @@ struct RootView: View {
                 }
             }
         }
+        // Downloads popover, above the sidebar footer. It is wider than the sidebar, so it floats over the page like the one above.
+        .overlayPreferenceValue(DownloadsButtonFrame.self) { anchor in
+            GeometryReader { g in
+                if let anchor {
+                    let r = g[anchor]
+                    Color.clear.contentShape(Rectangle()).onTapGesture { downloadsOpen = false }
+                    DownloadsPanel(visible: $downloadsOpen)
+                        .frame(height: max(0, r.minY - DeckToken.s2 - DeckToken.topBarHeight), alignment: .bottom)
+                        .offset(x: r.minX, y: DeckToken.topBarHeight)
+                }
+            }
+        }
+        .onChange(of: resourcesOpen) { _, open in if open { downloadsOpen = false } }
+        .onChange(of: downloadsOpen) { _, open in if open { resourcesOpen = false } }
+        .onChange(of: browser.downloads.isEmpty) { _, empty in if empty { downloadsOpen = false } }
         .onChange(of: browser.sidebarVisible) { _, visible in
             resourcesOpen = false
+            downloadsOpen = false
             if visible {
                 sidebarAutoHidden = false
                 if width > 0, width < Self.sidebarFitWidth { widenWindowForSidebar() }
