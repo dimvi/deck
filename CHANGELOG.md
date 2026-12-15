@@ -2,6 +2,12 @@
 
 Notable changes to Deck. Add an entry under **Unreleased** with each user-visible change; at release time, rename that section to `## <version> - <date>`; `scripts/release.sh` requires it and turns it into the release notes.
 
+## 0.1.6 - 2026-12-15
+
+### Fixed
+
+- The downloads panel at the bottom of the sidebar is no longer cut off at the sidebar's edge: it opens over the page, closes when you click outside it, and scrolls when the list is longer than the window.
+
 ## 0.1.5 - 2026-12-14
 
 ### Changed
