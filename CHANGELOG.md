@@ -2,7 +2,7 @@
 
 Notable changes to Deck. Add an entry under **Unreleased** with each user-visible change; at release time, rename that section to `## <version> - <date>`; `scripts/release.sh` requires it and turns it into the release notes.
 
-## Unreleased
+## 0.1.7 - 2026-12-17
 
 ### Added
 
