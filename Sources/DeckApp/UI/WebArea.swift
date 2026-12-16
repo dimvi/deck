@@ -15,7 +15,7 @@ struct WebArea: View {
             Color.deck.bgSurface
             WebContainer(browser: browser, signature: signature)
                 .opacity(covered ? 0 : 1)
-            if let tab, tab.isSettings { SettingsPage() } else if let tab, tab.isBlank { NewTabPage() }
+            if let tab, tab.isSettings { SettingsPage() } else if let tab, tab.isBlank { NewTabPage() } else if let tab, tab.isSleeping { SleepingPage(tab: tab) }
             if let tab, tab.crashed { CrashPage(tab: tab) }
             else if let tab, let err = tab.loadError { ErrorPage(tab: tab, error: err) }
             if let tab, let m = tab.autofill, tab.pendingDialog == nil {
@@ -57,11 +57,52 @@ struct AgentGlow: View {
     }
 }
 
+/// The tab being viewed while it sleeps (Sleep Tab, Sleep All Tabs): the new tab page's clock and bookmarks with a sleep note.
+/// Clicking anywhere but a bookmark wakes it.
+struct SleepingPage: View {
+    let tab: Tab
+    @Environment(Browser.self) private var browser
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ClockFace()
+            Label(L("This tab is asleep") + " · " + L("Click to wake it"), systemImage: "moon")
+                .deckText(DeckType.small)
+                .foregroundStyle(Color.deck.textTertiary)
+                .padding(.top, DeckToken.s4)
+            BookmarkDock()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .contentShape(Rectangle())
+        .onTapGesture { browser.wake(tab) }
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: L("Wake")) { browser.wake(tab) }
+    }
+}
+
 /// New tab page. Type an address or search term right away; the suggestion list appears below.
 /// Empty new tab page: a large time and date, with a bar of bookmark icons below.
 /// Only the toolbar address bar takes input; Browser.activate gives that address bar focus.
 struct NewTabPage: View {
     @Environment(Browser.self) private var browser
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ClockFace()
+            if browser.activeTab?.isSecret == true {
+                Label(L("Private Tab · Cookies and history aren’t saved"), systemImage: "eye.slash")
+                    .deckText(DeckType.small)
+                    .foregroundStyle(Color.deck.textTertiary)
+                    .padding(.top, DeckToken.s4)
+            }
+            BookmarkDock()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+/// Large time and date, shared by the new tab page and the sleeping page
+private struct ClockFace: View {
     private static let time: DateFormatter = {          // 21:40
         let d = DateFormatter(); d.locale = Locale(identifier: "en_US_POSIX"); d.dateFormat = "HH:mm"; return d
     }()
@@ -74,34 +115,33 @@ struct NewTabPage: View {
     }()
 
     var body: some View {
-        VStack(spacing: 0) {
-            TimelineView(.everyMinute) { ctx in
-                VStack(spacing: DeckToken.s2_5) {
-                    Text(Self.time.string(from: ctx.date))
-                        .deckText(DeckType.clock)
-                        .monospacedDigit()
-                        .foregroundStyle(Color.deck.textPrimary)
-                    Text(Self.day.string(from: ctx.date))
-                        .deckText(DeckType.title, weight: 500)
-                        .foregroundStyle(Color.deck.textSecondary)
-                }
-            }
-            if browser.activeTab?.isSecret == true {
-                Label(L("Private Tab · Cookies and history aren’t saved"), systemImage: "eye.slash")
-                    .deckText(DeckType.small)
-                    .foregroundStyle(Color.deck.textTertiary)
-                    .padding(.top, DeckToken.s4)
-            }
-            if !browser.bookmarks.isEmpty {
-                HStack(spacing: DeckToken.s0_5) {
-                    ForEach(browser.bookmarks.prefix(10)) { b in BookmarkDockItem(bookmark: b) }
-                }
-                .padding(DeckToken.s1_5)
-                .background(RoundedRectangle(cornerRadius: DeckToken.rLg, style: .continuous).fill(Color.deck.bgField))
-                .padding(.top, DeckToken.s10)
+        TimelineView(.everyMinute) { ctx in
+            VStack(spacing: DeckToken.s2_5) {
+                Text(Self.time.string(from: ctx.date))
+                    .deckText(DeckType.clock)
+                    .monospacedDigit()
+                    .foregroundStyle(Color.deck.textPrimary)
+                Text(Self.day.string(from: ctx.date))
+                    .deckText(DeckType.title, weight: 500)
+                    .foregroundStyle(Color.deck.textSecondary)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+/// Bar of bookmark icons under the clock. Hidden when there are no bookmarks.
+private struct BookmarkDock: View {
+    @Environment(Browser.self) private var browser
+
+    var body: some View {
+        if !browser.bookmarks.isEmpty {
+            HStack(spacing: DeckToken.s0_5) {
+                ForEach(browser.bookmarks.prefix(10)) { b in BookmarkDockItem(bookmark: b) }
+            }
+            .padding(DeckToken.s1_5)
+            .background(RoundedRectangle(cornerRadius: DeckToken.rLg, style: .continuous).fill(Color.deck.bgField))
+            .padding(.top, DeckToken.s10)
+        }
     }
 }
 

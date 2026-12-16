@@ -285,6 +285,7 @@ final class Browser {
 
     // MARK: Sleep
 
+    /// Puts the tab to sleep. The tab being viewed sleeps in place: SleepingPage covers it until it is woken.
     func sleep(_ tab: Tab) {
         guard !tab.isHeadless, !tab.isSleeping, !tab.isBlank, tab.pendingDialog == nil else { return }
         tab.savedState = tab.webView?.interactionState
@@ -292,10 +293,6 @@ final class Browser {
         tab.isSleeping = true
         if tab.keepAwake { tab.keepAwake = false; scheduleSave() }
         tab.isLoading = false
-        if activeID == tab.id, let other = tabs.filter({ $0.id != tab.id }).max(by: { $0.lastActive < $1.lastActive }) {
-            activeID = other.id
-            if other.isSleeping { wake(other) }
-        }
         container?.sync()
     }
 
@@ -351,8 +348,9 @@ final class Browser {
     private func keepsAwake(_ t: Tab, now: Date) -> Bool { awakeReason(t, now: now) != nil }
 
     /// Why a tab stays awake; nil if it can sleep now. A background tab has one only where sleeping would interrupt what the user was doing.
-    func awakeReason(_ t: Tab, now: Date) -> AwakeReason? {
-        if t.id == activeID { return .viewing }
+    /// With `ignoringView`, the tab being viewed gets the reasons any other tab would.
+    func awakeReason(_ t: Tab, now: Date, ignoringView: Bool = false) -> AwakeReason? {
+        if t.id == activeID, !ignoringView { return .viewing }
         if t.pendingDialog != nil { return .dialog }
         if let wv = t.webView {
             if wv.cameraCaptureState != .none || wv.microphoneCaptureState != .none { return .capture }
@@ -371,19 +369,33 @@ final class Browser {
     }
 
     /// Tabs that "Sleep All Other Tabs" puts to sleep. Leaves out those where sleeping would lose something: calls, dialogs, sign-ins, agent work and Keep Awake tabs.
-    func sleepableOthers(now: Date) -> [Tab] {
-        tabs.filter { t in
-            guard !t.isSleeping, !t.isBlank else { return false }
-            switch awakeReason(t, now: now) {
-            case nil, .audio, .loading, .recent: return true
-            case .viewing, .dialog, .capture, .keepAwake, .popup, .agent: return false
-            }
+    func sleepableOthers(now: Date) -> [Tab] { tabs.filter { sleepsOnRequest($0, now: now, includingViewed: false) } }
+
+    /// Tabs Sleep All Tabs puts to sleep: those Sleep All Other Tabs would, plus the tab being viewed under the same rules
+    func sleepableAll(now: Date) -> [Tab] { tabs.filter { sleepsOnRequest($0, now: now, includingViewed: true) } }
+
+    /// Whether a sleep-all button may put the tab to sleep. Sound, a first load and the wait before automatic sleep don't stop it.
+    /// Sleep All Tabs also skips the 2 minutes a tab stays awake after a `deck` command, and only spares a command still running.
+    private func sleepsOnRequest(_ t: Tab, now: Date, includingViewed: Bool) -> Bool {
+        guard !t.isSleeping, !t.isBlank else { return false }
+        switch awakeReason(t, now: now, ignoringView: includingViewed) {
+        case nil, .audio, .loading, .recent: return true
+        case .agent: return includingViewed && t.agentActivity == nil
+        case .viewing, .dialog, .capture, .keepAwake, .popup: return false
         }
     }
 
     func sleepAll(_ list: [Tab]) {
         list.forEach(sleep)
         refreshMemory()
+    }
+
+    /// Sleep All Tabs (menu, shortcut): puts every tab to sleep, the one being viewed included, and says how many
+    func sleepAllTabs() {
+        let list = sleepableAll(now: Date())
+        guard !list.isEmpty else { showToast(L("No tabs to put to sleep")); return }
+        sleepAll(list)
+        showToast(list.count == 1 ? L("1 tab asleep") : L("%d tabs asleep", list.count))
     }
 
     // MARK: WebView

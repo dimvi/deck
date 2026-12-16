@@ -303,3 +303,17 @@
 "Using the camera or microphone" = "正在使用摄像头或麦克风";
 "Viewing" = "正在查看";
 "Sleeps in %d min" = "%d 分钟后休眠";
+"Sleep All Tabs" = "让所有标签页休眠";
+"No tabs to put to sleep" = "没有可休眠的标签页";
+"1 tab asleep" = "已让 1 个标签页休眠";
+"%d tabs asleep" = "已让 %d 个标签页休眠";
+"This tab is asleep" = "此标签页正在休眠";
+"Click to wake it" = "点按以唤醒";
+"Space" = "空格";
+"Puts every tab to sleep, including the one you’re viewing" = "让所有标签页休眠，包括正在查看的标签页";
+"Press the new shortcut. Esc cancels, Delete removes it." = "请按下新的快捷键。按 Esc 取消，按 Delete 删除。";
+"Restore Default (%@)" = "恢复默认（%@）";
+"Type Shortcut…" = "输入快捷键…";
+"Include ⌘, ⌥ or ⌃ in the shortcut." = "快捷键须包含 ⌘、⌥ 或 ⌃。";
+"%@ is already used by %@." = "%@ 已被“%@”使用。";
+"Keyboard Shortcuts" = "键盘快捷键";

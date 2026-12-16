@@ -303,3 +303,17 @@
 "Using the camera or microphone" = "Usa la fotocamera o il microfono";
 "Viewing" = "Visualizzato";
 "Sleeps in %d min" = "Sospensione tra %d min";
+"Sleep All Tabs" = "Sospendi tutti i pannelli";
+"No tabs to put to sleep" = "Nessun pannello da sospendere";
+"1 tab asleep" = "1 pannello sospeso";
+"%d tabs asleep" = "%d pannelli sospesi";
+"This tab is asleep" = "Questo pannello è sospeso";
+"Click to wake it" = "Fai clic per riattivarlo";
+"Space" = "Spazio";
+"Puts every tab to sleep, including the one you’re viewing" = "Sospende tutti i pannelli, compreso quello che stai guardando";
+"Press the new shortcut. Esc cancels, Delete removes it." = "Premi la nuova abbreviazione. Esc annulla, Elimina la rimuove.";
+"Restore Default (%@)" = "Ripristina predefinita (%@)";
+"Type Shortcut…" = "Digita l’abbreviazione…";
+"Include ⌘, ⌥ or ⌃ in the shortcut." = "L’abbreviazione deve includere ⌘, ⌥ o ⌃.";
+"%@ is already used by %@." = "%@ è già usata da “%@”.";
+"Keyboard Shortcuts" = "Abbreviazioni da tastiera";

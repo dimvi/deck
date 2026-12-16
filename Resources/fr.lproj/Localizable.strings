@@ -303,3 +303,17 @@
 "Using the camera or microphone" = "Utilise la caméra ou le micro";
 "Viewing" = "Affiché";
 "Sleeps in %d min" = "En veille dans %d min";
+"Sleep All Tabs" = "Mettre tous les onglets en veille";
+"No tabs to put to sleep" = "Aucun onglet à mettre en veille";
+"1 tab asleep" = "1 onglet mis en veille";
+"%d tabs asleep" = "%d onglets mis en veille";
+"This tab is asleep" = "Cet onglet est en veille";
+"Click to wake it" = "Cliquez pour le réveiller";
+"Space" = "Espace";
+"Puts every tab to sleep, including the one you’re viewing" = "Met tous les onglets en veille, y compris celui affiché";
+"Press the new shortcut. Esc cancels, Delete removes it." = "Appuyez sur le nouveau raccourci. Échap annule, Supprimer l’efface.";
+"Restore Default (%@)" = "Rétablir par défaut (%@)";
+"Type Shortcut…" = "Saisissez le raccourci…";
+"Include ⌘, ⌥ or ⌃ in the shortcut." = "Le raccourci doit contenir ⌘, ⌥ ou ⌃.";
+"%@ is already used by %@." = "%@ est déjà utilisé par « %@ ».";
+"Keyboard Shortcuts" = "Raccourcis clavier";

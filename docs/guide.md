@@ -57,6 +57,8 @@ To save resources, only the tab you are viewing stays alive; the others sleep. A
   - tabs an agent used through `deck` (for 2 minutes), so page state survives while the agent prepares its next command
   - a login pop-up and the tab that opened it, while you are looking at either
 - Even with these exceptions, no more than 6 tabs stay awake (the limit).
+- Putting the tab you are viewing to sleep (⌥⌘S) keeps you on it: the page shows a moon until you click it, which wakes the tab.
+- **Tab → Sleep All Tabs** (⌘.) puts every tab to sleep, the one you are viewing included, so Deck uses almost no memory while you work elsewhere. It leaves out the same tabs as **Sleep All Other Tabs** below, except that a tab an agent used stays awake only while a `deck` command is still running on it. Change its shortcut in [Settings](#settings).
 
 Change the sleep time and the limit in [Settings](#settings).
 
@@ -79,6 +81,7 @@ The numbers at the bottom of the sidebar are the active tabs and their limit, th
 | Active tab limit | 6 by default |
 | Command line tool | Installs the `deck` command and the Claude skill |
 | Close headless tabs after | 10 minutes after the last command by default |
+| Keyboard shortcuts | Click a shortcut and press new keys. Esc cancels, Delete removes it, the arrow button restores the default. A shortcut another menu item uses is refused |
 
 ## Private tabs
 

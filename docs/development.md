@@ -43,7 +43,7 @@ Sources/
                   login-form and notification shims (PageScripts), private WebKit calls (WebKitSPI),
                   self-update from GitHub Releases (Updater),
                   settings storage, search engines, app language and relaunch (Preferences)
-    UI/           SwiftUI views: sidebar, address bar, page card, menus, settings page, tab and memory popover (ResourcePanel), sheets, popovers,
+    UI/           SwiftUI views: sidebar, address bar, page card, menus, settings page, changeable menu shortcuts (Shortcuts), tab and memory popover (ResourcePanel), sheets, popovers,
                   error and crash pages, toasts and indicators, off-screen host for headless tabs,
                   window hiding for isolated runs (IsolatedWindows)
     Control/      socket server and command registry; feature modules register commands and help is generated

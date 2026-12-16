@@ -54,6 +54,11 @@ struct SettingsPage: View {
                         SettingsStepper(value: $browser.maxLive, range: 1...30)
                     }
                 }
+                section(L("Keyboard Shortcuts")) {
+                    ForEach(Array(ShortcutAction.allCases.enumerated()), id: \.element) { i, action in
+                        ShortcutRow(action: action, last: i == ShortcutAction.allCases.count - 1)
+                    }
+                }
                 section(L("Agents")) {
                     SettingsRow(title: L("Command line tool"), note: L("The deck command and Claude skill that agents use")) {
                         if model.toolInstalled { SettingsStatus(text: L("Installed")) } else {

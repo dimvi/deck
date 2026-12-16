@@ -303,3 +303,17 @@
 "Using the camera or microphone" = "Usando la cámara o el micrófono";
 "Viewing" = "A la vista";
 "Sleeps in %d min" = "Se suspende en %d min";
+"Sleep All Tabs" = "Suspender todas las pestañas";
+"No tabs to put to sleep" = "No hay pestañas para suspender";
+"1 tab asleep" = "1 pestaña suspendida";
+"%d tabs asleep" = "%d pestañas suspendidas";
+"This tab is asleep" = "Esta pestaña está suspendida";
+"Click to wake it" = "Haz clic para reactivarla";
+"Space" = "Espacio";
+"Puts every tab to sleep, including the one you’re viewing" = "Suspende todas las pestañas, incluida la que estás viendo";
+"Press the new shortcut. Esc cancels, Delete removes it." = "Pulsa el nuevo atajo. Esc cancela, Suprimir lo elimina.";
+"Restore Default (%@)" = "Restaurar predeterminado (%@)";
+"Type Shortcut…" = "Escribe el atajo…";
+"Include ⌘, ⌥ or ⌃ in the shortcut." = "Incluye ⌘, ⌥ o ⌃ en el atajo.";
+"%@ is already used by %@." = "%@ ya se usa en «%@».";
+"Keyboard Shortcuts" = "Atajos de teclado";

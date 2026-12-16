@@ -303,3 +303,17 @@
 "Using the camera or microphone" = "Verwendet Kamera oder Mikrofon";
 "Viewing" = "Wird angezeigt";
 "Sleeps in %d min" = "Schläft in %d min ein";
+"Sleep All Tabs" = "Alle Tabs schlafen legen";
+"No tabs to put to sleep" = "Keine Tabs zum Schlafenlegen";
+"1 tab asleep" = "1 Tab schlafen gelegt";
+"%d tabs asleep" = "%d Tabs schlafen gelegt";
+"This tab is asleep" = "Dieser Tab schläft";
+"Click to wake it" = "Zum Aufwecken klicken";
+"Space" = "Leertaste";
+"Puts every tab to sleep, including the one you’re viewing" = "Legt alle Tabs schlafen, auch den angezeigten";
+"Press the new shortcut. Esc cancels, Delete removes it." = "Drücke den neuen Kurzbefehl. Esc bricht ab, Löschen entfernt ihn.";
+"Restore Default (%@)" = "Standard wiederherstellen (%@)";
+"Type Shortcut…" = "Kurzbefehl eingeben …";
+"Include ⌘, ⌥ or ⌃ in the shortcut." = "Der Kurzbefehl muss ⌘, ⌥ oder ⌃ enthalten.";
+"%@ is already used by %@." = "%@ wird bereits von „%@“ verwendet.";
+"Keyboard Shortcuts" = "Tastaturkurzbefehle";

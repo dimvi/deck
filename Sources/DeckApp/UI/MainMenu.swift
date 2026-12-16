@@ -15,6 +15,18 @@ enum MainMenu {
         @objc private func run() { handler?() }
     }
 
+    /// Menu items whose shortcut can be changed in Settings
+    static var shortcutItems: [ShortcutAction: NSMenuItem] = [:]
+
+    /// Gives those items the shortcuts stored in Shortcuts
+    static func applyShortcuts() {
+        for (action, item) in shortcutItems {
+            let s = Shortcuts.get(action)
+            item.keyEquivalent = s?.key ?? ""
+            item.keyEquivalentModifierMask = s?.modifiers ?? []
+        }
+    }
+
     static func build(browser b: Browser) -> NSMenu {
         let main = NSMenu()
         func menu(_ title: String, _ items: [NSMenuItem]) {
@@ -89,6 +101,11 @@ enum MainMenu {
             Item(L("Next Tab"), "\t", .control) { b.select(offset: 1) },
             Item(L("Previous Tab"), "\t", [.control, .shift]) { b.select(offset: -1) },
             Item(L("Sleep Tab"), "s", [.command, .option]) { if let t = tab() { b.sleep(t) } },
+            {
+                let i = Item(L("Sleep All Tabs")) { b.sleepAllTabs() }
+                shortcutItems[.sleepAll] = i
+                return i
+            }(),
             .separator(),
         ]
         for n in 1...9 {
@@ -102,6 +119,7 @@ enum MainMenu {
             NSMenuItem(title: L("Minimize"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m"),
             NSMenuItem(title: L("Zoom"), action: #selector(NSWindow.performZoom(_:)), keyEquivalent: ""),
         ])
+        applyShortcuts()
         return main
     }
 

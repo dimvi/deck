@@ -303,3 +303,17 @@
 "Using the camera or microphone" = "カメラまたはマイクを使用中";
 "Viewing" = "表示中";
 "Sleeps in %d min" = "%d分後にスリープ";
+"Sleep All Tabs" = "すべてのタブをスリープ";
+"No tabs to put to sleep" = "スリープできるタブはありません";
+"1 tab asleep" = "1 個のタブをスリープしました";
+"%d tabs asleep" = "%d 個のタブをスリープしました";
+"This tab is asleep" = "このタブはスリープ中です";
+"Click to wake it" = "クリックするとスリープ解除します";
+"Space" = "Space";
+"Puts every tab to sleep, including the one you’re viewing" = "表示中のタブも含め、すべてのタブをスリープします";
+"Press the new shortcut. Esc cancels, Delete removes it." = "新しいショートカットを押してください。Esc でキャンセル、Delete で削除します。";
+"Restore Default (%@)" = "デフォルトに戻す（%@）";
+"Type Shortcut…" = "ショートカットを入力…";
+"Include ⌘, ⌥ or ⌃ in the shortcut." = "ショートカットには ⌘、⌥ または ⌃ を含めてください。";
+"%@ is already used by %@." = "%@ はすでに「%@」で使われています。";
+"Keyboard Shortcuts" = "キーボードショートカット";

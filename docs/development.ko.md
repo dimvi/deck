@@ -41,7 +41,7 @@ Sources/
                    사이트 권한 저장(SitePermissions), 권한·알림·로그인 요청 처리(SiteRequests), 키체인 비밀번호(Credentials),
                    로그인 양식·알림 심 스크립트(PageScripts), WebKit 사설 API 호출(WebKitSPI),
                    GitHub 릴리즈 자동 업데이트(Updater), 설정 저장·검색 엔진·앱 언어·다시 열기(Preferences)
-    UI/            SwiftUI 화면: 사이드바, 주소창, 웹페이지 카드, 메뉴, 설정 화면(SettingsPage), 활성 탭·메모리 팝오버(ResourcePanel). 헤드리스 탭을 붙이는 화면 밖 숨은 창(HeadlessHost), 격리 실행의 창·메뉴 숨기기(IsolatedWindows)
+    UI/            SwiftUI 화면: 사이드바, 주소창, 웹페이지 카드, 메뉴, 설정 화면(SettingsPage), 바꿀 수 있는 메뉴 단축키(Shortcuts), 활성 탭·메모리 팝오버(ResourcePanel). 헤드리스 탭을 붙이는 화면 밖 숨은 창(HeadlessHost), 격리 실행의 창·메뉴 숨기기(IsolatedWindows)
                    시트(Sheets), 오류·충돌 화면(SystemPages), 주소창 팝오버(Popovers), 토스트·확대 HUD·찾기 바·주소창 표시(Indicators)
     Control/       소켓 서버와 명령 레지스트리. 기능 모듈이 명령을 등록하면 help가 자동으로 만들어진다
     Design/        Tokens.swift(자동 생성)와 토큰 적용 도구(Theme.swift)

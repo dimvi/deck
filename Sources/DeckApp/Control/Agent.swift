@@ -36,10 +36,9 @@ extension Browser {
         if t.isHeadless {
             parts.append("headless")
             if case .main = t.storage { parts.append("shared login") }
-        } else if t.id == activeID {
-            parts.append("current")
-        } else if t.isSleeping {
-            parts.append("asleep")
+        } else {
+            if t.id == activeID { parts.append("current") }
+            if t.isSleeping { parts.append("asleep") }
         }
         if t.keepAwake { parts.append("keep awake") }
         if t.isSecret { parts.append("private") }

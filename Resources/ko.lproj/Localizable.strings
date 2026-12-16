@@ -303,3 +303,17 @@
 "Using the camera or microphone" = "카메라 또는 마이크 사용 중";
 "Viewing" = "보는 중";
 "Sleeps in %d min" = "%d분 뒤 동면";
+"Sleep All Tabs" = "모든 탭 동면시키기";
+"No tabs to put to sleep" = "동면시킬 탭이 없습니다";
+"1 tab asleep" = "탭 1개를 동면시켰습니다";
+"%d tabs asleep" = "탭 %d개를 동면시켰습니다";
+"This tab is asleep" = "이 탭은 동면 중입니다";
+"Click to wake it" = "누르면 깨어납니다";
+"Space" = "Space";
+"Puts every tab to sleep, including the one you’re viewing" = "보고 있는 탭까지 모든 탭을 동면시킵니다";
+"Press the new shortcut. Esc cancels, Delete removes it." = "새 단축키를 누르세요. Esc는 취소, Delete는 단축키를 지웁니다.";
+"Restore Default (%@)" = "기본값으로 되돌리기 (%@)";
+"Type Shortcut…" = "단축키 입력…";
+"Include ⌘, ⌥ or ⌃ in the shortcut." = "단축키에 ⌘, ⌥ 또는 ⌃를 포함하세요.";
+"%@ is already used by %@." = "%@은(는) 이미 '%@'에 쓰이고 있습니다.";
+"Keyboard Shortcuts" = "키보드 단축키";

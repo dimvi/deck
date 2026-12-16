@@ -2,6 +2,18 @@
 
 Notable changes to Deck. Add an entry under **Unreleased** with each user-visible change; at release time, rename that section to `## <version> - <date>`; `scripts/release.sh` requires it and turns it into the release notes.
 
+## Unreleased
+
+### Added
+
+- **Tab → Sleep All Tabs** (⌘.) puts every tab to sleep, including the one you are viewing, so Deck frees its memory while you work in other apps. It keeps the same tabs awake as **Sleep All Other Tabs**, except that a tab an agent used is spared only while a `deck` command is still running on it.
+- A **Keyboard Shortcuts** section in Settings, where the Sleep All Tabs shortcut can be changed, removed or restored.
+
+### Changed
+
+- Putting the tab you are viewing to sleep (⌥⌘S) no longer switches to another tab and wakes it. The tab sleeps in place and wakes when you click the page. The sleeping page shows the same clock and bookmarks as a new tab.
+- `deck tabs` marks the current tab `asleep` when it is sleeping.
+
 ## 0.1.6 - 2026-12-15
 
 ### Fixed
